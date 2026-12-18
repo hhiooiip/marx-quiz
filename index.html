@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>马克思主义基本原理 · 选择题练习</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%231558d6'/%3E%3Ccircle cx='20' cy='20' r='9' fill='none' stroke='white' stroke-width='2'/%3E%3Cpath d='M20 7v26M7 20h26' stroke='white' stroke-width='1' opacity='.45'/%3E%3Ccircle cx='20' cy='20' r='2' fill='white'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#0f2338;
+    --ink-2:#39516a;
+    --muted:#71869a;
+    --line:#dbe4ed;
+    --blue:#1558d6;
+    --blue-dark:#0d3f9e;
+    --teal:#0a9c9c;
+    --green:#0f7a55;
+    --red:#bf3b2f;
+    --amber:#b7791f;
+    --paper:#ffffff;
+    --shadow:0 24px 60px -32px rgba(15,35,56,.42), 0 2px 8px rgba(15,35,56,.04);
+    --mono:ui-monospace,"SFMono-Regular","Cascadia Mono",Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    background:
+      radial-gradient(1100px 560px at 12% -8%, #e2edf9 0%, transparent 62%),
+      radial-gradient(900px 520px at 108% 4%, #e3f2ef 0%, transparent 58%),
+      #f2f6fa;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background-image:
+      linear-gradient(rgba(15,35,56,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(15,35,56,.045) 1px, transparent 1px);
+    background-size:28px 28px;
+    -webkit-mask-image:radial-gradient(ellipse at 50% 0%, #000 0%, transparent 78%);
+    mask-image:radial-gradient(ellipse at 50% 0%, #000 0%, transparent 78%);
+    z-index:0;
+  }
+  button{font-family:inherit}
+  :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .shell{position:relative;z-index:1;width:min(920px,100%);margin:0 auto;padding:26px 22px 56px}
+  .screen[hidden]{display:none !important}
+
+  /* ---------- top bar ---------- */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:30px}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .brand-mark{flex:none;width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#123a63,#1558d6);display:grid;place-items:center;box-shadow:0 10px 22px -10px rgba(21,88,214,.7)}
+  .brand-text strong{display:block;font-size:15px;letter-spacing:.02em;line-height:1.3}
+  .brand-text span{display:block;font-size:11px;color:var(--muted);letter-spacing:.14em;font-family:var(--mono);text-transform:uppercase}
+  .top-meta{font-size:11.5px;color:var(--muted);letter-spacing:.08em;font-family:var(--mono);white-space:nowrap}
+
+  /* ---------- hero ---------- */
+  .hero{padding:6px 4px 28px}
+  .eyebrow{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;color:var(--blue);margin:0 0 14px;text-transform:uppercase}
+  .eyebrow::before{content:"";width:22px;height:2px;border-radius:2px;background:currentColor}
+  .hero h1{font-size:clamp(30px,4.6vw,46px);line-height:1.18;letter-spacing:-.015em;margin:0 0 16px;font-weight:800}
+  .hero h1 em{font-style:normal;color:var(--blue);white-space:nowrap}
+  .lead{max-width:640px;margin:0 0 22px;color:var(--ink-2);font-size:14.5px;line-height:1.8}
+  .stats{display:flex;flex-wrap:wrap;gap:9px}
+  .stat{display:flex;align-items:baseline;gap:7px;padding:9px 14px;border-radius:11px;border:1px solid rgba(15,35,56,.09);background:rgba(255,255,255,.72);backdrop-filter:blur(6px)}
+  .stat b{font-family:var(--mono);font-size:17px;line-height:1.2;letter-spacing:-.02em}
+  .stat span{font-size:11.5px;color:var(--muted)}
+
+  /* ---------- panels ---------- */
+  .panel{background:var(--paper);border:1px solid rgba(15,35,56,.08);border-radius:22px;box-shadow:var(--shadow);padding:26px;margin-bottom:16px}
+  .panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+  .panel-head h2{font-size:13px;letter-spacing:.08em;color:var(--ink-2);margin:0;font-weight:700}
+  .panel-head .meta{font-size:11.5px;color:var(--muted)}
+  .mini-actions{display:flex;gap:4px}
+  .minibtn{background:none;border:0;color:var(--muted);font-size:12px;padding:4px 9px;border-radius:7px;cursor:pointer;transition:.15s}
+  .minibtn:hover{color:var(--blue);background:#eef4ff}
+
+  /* ---------- modes ---------- */
+  .modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+  .mode-card{position:relative;text-align:left;padding:16px 18px;border-radius:16px;border:1.5px solid var(--line);background:#fbfdff;cursor:pointer;transition:border-color .18s, background .18s, box-shadow .18s;font-family:inherit;color:inherit}
+  .mode-card:hover{border-color:#b9cde4}
+  .mode-card.is-active{border-color:var(--blue);background:linear-gradient(180deg,#f8fbff,#eef4ff);box-shadow:0 0 0 3px rgba(21,88,214,.08)}
+  .mode-card::after{content:"";position:absolute;top:17px;right:17px;width:15px;height:15px;border-radius:50%;border:1.5px solid #c6d4e3;background:#fff;transition:.18s}
+  .mode-card.is-active::after{border-color:var(--blue);background:radial-gradient(circle,#1558d6 0 4.5px,#fff 4.8px)}
+  .mode-name{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;margin-bottom:5px}
+  .mode-desc{display:block;font-size:12.5px;color:var(--muted);padding-right:14px}
+  .pill{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.1em;padding:2px 7px;border-radius:999px;background:#e5eeff;color:var(--blue);text-transform:uppercase}
+
+  /* ---------- chips ---------- */
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border-radius:11px;border:1px solid var(--line);background:#fff;font-size:13px;color:var(--ink-2);cursor:pointer;transition:border-color .15s, background .15s, color .15s;font-family:inherit}
+  .chip:hover{border-color:#b9cde4}
+  .chip::before{content:"";flex:none;width:14px;height:14px;border-radius:4px;border:1.5px solid #c6d4e3;background:#fff;display:grid;place-items:center;font-size:10px;line-height:1;color:#fff;transition:.15s}
+  .chip[aria-pressed="true"]{border-color:rgba(21,88,214,.45);background:#f4f8ff;color:var(--blue)}
+  .chip[aria-pressed="true"]::before{content:"✓";background:var(--blue);border-color:var(--blue)}
+  .chip .num{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+  .chip .count{font-family:var(--mono);font-size:10.5px;padding:1px 6px;border-radius:6px;background:#eef3f8;color:var(--muted)}
+  .chip[aria-pressed="true"] .count{background:#e2ecff;color:var(--blue)}
+
+  /* ---------- start bar ---------- */
+  .startbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;padding-top:20px;border-top:1px dashed var(--line);flex-wrap:wrap}
+  .switch{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--ink-2);cursor:pointer;user-select:none}
+  .switch input{position:absolute;opacity:0;width:0;height:0}
+  .switch .track{position:relative;width:38px;height:22px;border-radius:999px;background:#d7e1ec;transition:.2s;flex:none}
+  .switch .track::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18);transition:.2s}
+  .switch input:checked + .track{background:var(--blue)}
+  .switch input:checked + .track::after{transform:translateX(16px)}
+  .start-right{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .start-meta{font-size:12px;color:var(--muted);font-family:var(--mono)}
+  .best{margin:14px 0 0;font-size:12px;color:var(--muted);font-family:var(--mono)}
+  .kbd-hint{text-align:center;font-size:11.5px;color:#93a6b8;margin:22px 0 0;font-family:var(--mono);letter-spacing:.03em}
+  .foot{text-align:center;font-size:11px;color:#a3b3c2;margin:10px 0 0}
+
+  /* ---------- buttons ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;font-size:14px;font-weight:600;border-radius:12px;border:1px solid transparent;padding:12px 20px;cursor:pointer;transition:transform .15s, box-shadow .15s, border-color .15s, background .15s;white-space:nowrap}
+  .btn-primary{background:linear-gradient(135deg,#1558d6,#0b48b3);color:#fff;box-shadow:0 10px 24px -12px rgba(21,88,214,.8)}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 14px 30px -12px rgba(21,88,214,.85)}
+  .btn-primary:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+  .btn-ghost{background:#fff;border-color:var(--line);color:var(--ink-2)}
+  .btn-ghost:hover{border-color:#b9cde4;background:#f8fbff}
+  .linkbtn{background:none;border:0;color:var(--muted);font-family:inherit;font-size:12.5px;cursor:pointer;padding:6px 9px;border-radius:8px;transition:.15s}
+  .linkbtn:hover{color:var(--ink);background:rgba(15,35,56,.05)}
+
+  /* ---------- quiz ---------- */
+  .quiz-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+  .quiz-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .mode-badge{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;padding:4px 9px;border-radius:7px;background:#0f2a43;color:#fff}
+  .counter{font-family:var(--mono);font-size:13px;color:var(--muted);letter-spacing:.02em}
+  .counter b{font-size:16px;color:var(--ink)}
+  .live{font-family:var(--mono);font-size:11.5px;display:inline-flex;gap:8px;padding:3px 9px;border-radius:7px;background:#fff;border:1px solid var(--line)}
+  .live .ok{color:var(--green)}
+  .live .no{color:var(--red)}
+  .quiz-tools{display:flex;align-items:center;gap:5px}
+  .timer{font-family:var(--mono);font-size:12px;color:var(--muted);padding:5px 11px;background:#fff;border:1px solid var(--line);border-radius:999px;letter-spacing:.06em}
+  .progress{height:6px;border-radius:999px;background:#e4ecf4;overflow:hidden;margin-bottom:18px}
+  #progressFill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#1558d6,#0a9c9c);transition:width .3s ease}
+  .qcard{background:var(--paper);border:1px solid rgba(15,35,56,.08);border-radius:22px;box-shadow:var(--shadow);padding:clamp(20px,3.6vw,34px)}
+  .qcard.enter{animation:rise .34s cubic-bezier(.2,.7,.3,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .q-tags{display:flex;align-items:center;gap:7px;margin-bottom:14px;flex-wrap:wrap}
+  .sec-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;padding:4px 8px;border-radius:7px;background:#0f2a43;color:#fff;white-space:nowrap}
+  .ch-tag{font-size:10.5px;letter-spacing:.05em;color:var(--muted);padding:4px 9px;border-radius:7px;background:#f0f4f8;white-space:nowrap}
+  .qtext{font-size:clamp(17px,2.2vw,20px);line-height:1.7;font-weight:650;margin:0 0 20px;letter-spacing:.005em}
+  .options{display:flex;flex-direction:column;gap:10px}
+  .option{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;font-family:inherit;font-size:14.5px;line-height:1.65;color:var(--ink);padding:13px 16px;border-radius:13px;border:1.5px solid #e0e8f0;background:#fdfeff;cursor:pointer;transition:border-color .15s, background .15s, transform .15s, box-shadow .15s}
+  .option:hover:not(:disabled){border-color:#a9c1dd;background:#f7faff;transform:translateX(2px)}
+  .option:disabled{cursor:default}
+  .option .badge{flex:none;width:28px;height:28px;border-radius:8px;background:#eef3f8;color:#51677d;font-family:var(--mono);font-size:12.5px;font-weight:700;display:grid;place-items:center;transition:.15s}
+  .option .opt-text{flex:1;padding-top:2px}
+  .option .mark{flex:none;font-size:14px;font-weight:700;padding-top:3px;opacity:0;transition:opacity .15s}
+  .option.selected{border-color:var(--blue);background:#f5f9ff;box-shadow:0 0 0 3px rgba(21,88,214,.08)}
+  .option.selected .badge{background:var(--blue);color:#fff}
+  .option.correct{border-color:#1a9a6c;background:#f3fbf7}
+  .option.correct .badge{background:#1a9a6c;color:#fff}
+  .option.correct .mark{opacity:1;color:#1a9a6c}
+  .option.wrong{border-color:#d2564a;background:#fdf5f4}
+  .option.wrong .badge{background:#d2564a;color:#fff}
+  .option.wrong .mark{opacity:1;color:#d2564a}
+  .option.dim{opacity:.48}
+  .feedback{margin-top:18px;border-radius:14px;padding:15px 18px;border:1px solid;animation:rise .22s ease both}
+  .feedback.good{background:#f2fbf7;border-color:#c7e8d9}
+  .feedback.bad{background:#fdf5f4;border-color:#f0cfcb}
+  .feedback-title{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px;margin-bottom:6px;flex-wrap:wrap}
+  .feedback.good .feedback-title{color:var(--green)}
+  .feedback.bad .feedback-title{color:#a9342a}
+  .feedback-title .ref{font-weight:400;font-size:11.5px;color:var(--muted);font-family:var(--mono)}
+  .feedback p{margin:0;font-size:13.5px;line-height:1.75;color:var(--ink-2)}
+  .feedback .ans{font-weight:700;color:var(--ink)}
+  .qnav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+  .navhint{flex:1;text-align:center;font-size:11px;color:#93a6b8;font-family:var(--mono);letter-spacing:.04em}
+
+  /* ---------- result ---------- */
+  #result .panel:first-of-type{margin-top:0}
+  .result-hero{display:flex;align-items:center;gap:clamp(22px,5vw,42px);background:#fff;border:1px solid rgba(15,35,56,.08);border-radius:22px;box-shadow:var(--shadow);padding:clamp(22px,4vw,34px);margin-bottom:16px;flex-wrap:wrap}
+  .ring{--pct:0;--ring:#1558d6;position:relative;flex:none;width:clamp(140px,24vw,176px);aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--ring) calc(var(--pct) * 1%), #e8eff6 0);display:grid;place-items:center}
+  .ring-inner{position:absolute;inset:11px;border-radius:50%;background:#fff;display:grid;place-content:center;text-align:center;box-shadow:inset 0 0 0 1px #eef3f8}
+  .ring-inner strong{display:block;font-family:var(--mono);font-size:clamp(34px,6vw,44px);line-height:1;letter-spacing:-.04em}
+  .ring-inner span{display:block;font-size:9.5px;color:var(--muted);letter-spacing:.18em;margin-top:5px;font-family:var(--mono)}
+  .score-copy{flex:1;min-width:240px}
+  .score-copy h1{font-size:clamp(21px,3vw,27px);line-height:1.35;margin:0 0 8px;letter-spacing:-.01em}
+  .score-copy .lead{margin:0 0 16px;font-size:13.5px;line-height:1.7}
+  .score-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .sc{display:inline-flex;align-items:baseline;gap:5px;font-size:11.5px;color:var(--muted);padding:6px 11px;border-radius:9px;background:#f5f8fb;border:1px solid #e9eff5}
+  .sc b{font-family:var(--mono);font-size:15px;color:var(--ink)}
+  .sc.ok b{color:var(--green)}
+  .sc.no b{color:var(--red)}
+  .sc.blank b{color:var(--amber)}
+  .muted-small{font-size:11.5px;color:var(--muted)}
+  .breakdown{display:flex;flex-direction:column;gap:11px}
+  .brow{display:grid;grid-template-columns:minmax(120px,170px) 1fr 58px;gap:12px;align-items:center;font-size:12.5px;color:var(--ink-2)}
+  .bname{display:flex;align-items:center;gap:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bdot{flex:none;width:7px;height:7px;border-radius:50%;background:#b8c8d8}
+  .bdot.high{background:#1a9a6c}
+  .bdot.mid{background:#1558d6}
+  .bdot.low{background:#d2564a}
+  .btrack{height:8px;border-radius:999px;background:#eaf1f7;overflow:hidden}
+  .bfill{display:block;height:100%;border-radius:999px;background:#1558d6;transition:width .5s ease}
+  .bfill.high{background:linear-gradient(90deg,#0f7a55,#1a9a6c)}
+  .bfill.mid{background:linear-gradient(90deg,#1558d6,#0a9c9c)}
+  .bfill.low{background:linear-gradient(90deg,#b5372b,#d2564a)}
+  .bnum{font-family:var(--mono);font-size:11.5px;color:var(--muted);text-align:right;white-space:nowrap}
+  .review{display:flex;flex-direction:column;gap:12px}
+  .rcard{border:1px solid var(--line);border-radius:15px;padding:16px 18px;background:#fdfeff}
+  .rcard-head{display:flex;align-items:center;gap:7px;margin-bottom:9px;flex-wrap:wrap}
+  .tag{font-family:var(--mono);font-size:10px;letter-spacing:.08em;padding:3px 8px;border-radius:6px;font-weight:700}
+  .tag-wrong{background:#fdeceb;color:#a9342a}
+  .tag-blank{background:#fdf6e7;color:#96620f}
+  .rcard .q{font-size:14px;font-weight:650;line-height:1.65;margin:0 0 12px}
+  .answer-row{display:flex;flex-direction:column;gap:5px;font-size:12.5px;margin-bottom:10px}
+  .answer-row .line{display:flex;gap:9px;align-items:baseline}
+  .answer-row .lbl{flex:none;color:var(--muted);font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;width:52px}
+  .answer-row .bad-ans{color:#a9342a}
+  .answer-row .good-ans{color:var(--green);font-weight:600}
+  .answer-row .none{color:var(--muted)}
+  .rcard .exp{font-size:12.5px;line-height:1.75;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:10px;margin:0}
+  .perfect{padding:26px;text-align:center;border-radius:14px;background:#f2fbf7;border:1px solid #c7e8d9}
+  .perfect strong{display:block;font-size:16px;color:var(--green);margin-bottom:4px}
+  .perfect span{font-size:12.5px;color:var(--ink-2)}
+  .result-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .result-actions .btn-primary{flex:1;min-width:180px}
+  .result-note{font-size:11px;color:#93a6b8;margin:12px 2px 0;font-family:var(--mono)}
+
+  @media (max-width:700px){
+    .shell{padding:20px 14px 44px}
+    .modes{grid-template-columns:1fr}
+    .panel{padding:20px;border-radius:18px}
+    .qcard{padding:20px 18px;border-radius:18px}
+    .option{font-size:14px;padding:12px 13px}
+    .top-meta{display:none}
+    .brow{grid-template-columns:minmax(96px,120px) 1fr 52px;font-size:11.5px}
+    .qnav .btn{padding:11px 15px;font-size:13px}
+    .navhint{display:none}
+    .result-hero{padding:22px;justify-content:center;text-align:center}
+    .score-copy{min-width:0}
+    .score-chips{justify-content:center}
+    .result-actions .btn{flex:1;min-width:130px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+  }
+
+  /* ---------- 多选 ---------- */
+  .option.multi .badge{border-radius:7px}
+  .multi-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);flex-wrap:wrap}
+  .multi-hint{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="9.5" stroke="#fff" stroke-width="2"/>
+          <path d="M20 6.5v27M6.5 20h27" stroke="#fff" stroke-width="1" opacity=".45"/>
+          <circle cx="20" cy="20" r="2.2" fill="#fff"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <strong>马克思主义基本原理 · 选择题练习</strong>
+        <span>Marxism Basic Principles Quiz</span>
+      </div>
+    </div>
+    <div class="top-meta" id="topMeta">题库 140 题 · 单选 100 · 多选 40</div>
+  </header>
+
+  <!-- ================= 开始页 ================= -->
+  <section class="screen" id="screen-start">
+    <div class="hero">
+      <p class="eyebrow">马克思主义基本原理 · 期末复习</p>
+      <h1>把马原 140 题，<br>练成 <em>考场手感</em></h1>
+      <p class="lead">依据学习通《马克思主义基本原理》练习题题库整理，覆盖导论、唯物论、唯物辩证法、认识论、唯物史观、政治经济学与科学社会主义。单选 100 题 + 多选 40 题，选完即判分，错题自动汇总。</p>
+      <div class="stats">
+        <span class="stat"><b id="statQ">140</b><span>道题</span></span>
+        <span class="stat"><b>7</b><span>个板块</span></span>
+        <span class="stat"><b>100 · 40</b><span>单选 · 多选</span></span>
+        <span class="stat"><b>即时</b><span>判分与回顾</span></span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>作答模式</h2>
+        <span class="meta">练习即时判分 · 考试统一交卷</span>
+      </div>
+      <div class="modes" id="modes">
+        <button type="button" class="mode-card is-active" data-mode="practice">
+          <span class="mode-name">练习模式 <span class="pill">推荐</span></span>
+          <span class="mode-desc">单选点选即判，多选确认后判分，逐题看答案</span>
+        </button>
+        <button type="button" class="mode-card" data-mode="exam">
+          <span class="mode-name">考试模式</span>
+          <span class="mode-desc">全部答完后统一评分，再看错题回顾</span>
+        </button>
+      </div>
+
+      <div class="panel-head">
+        <h2>选择板块</h2>
+        <div class="mini-actions">
+          <button type="button" class="minibtn" id="selectAll">全选</button>
+          <button type="button" class="minibtn" id="clearAll">清空</button>
+        </div>
+      </div>
+      <div class="chips" id="chapterChips"></div>
+
+      <div class="startbar">
+        <label class="switch">
+          <input type="checkbox" id="shuffleToggle" checked>
+          <span class="track" aria-hidden="true"></span>
+          乱序出题
+        </label>
+        <div class="start-right">
+          <span class="start-meta" id="startMeta"></span>
+          <button type="button" class="btn btn-primary" id="startBtn">开始答题</button>
+        </div>
+      </div>
+      <p class="best" id="bestLine" hidden></p>
+    </div>
+
+    <p class="kbd-hint">键盘操作：1–4 或 A–D 选择 · 多选 Enter 确认 · ← → 切换题目 · Enter 下一题</p>
+    <p class="foot">题库来自学习通《马克思主义基本原理》练习题，仅供期末复习使用</p>
+  </section>
+
+  <!-- ================= 答题页 ================= -->
+  <section class="screen" id="screen-quiz" hidden>
+    <div class="quiz-top">
+      <div class="quiz-left">
+        <span class="mode-badge" id="modeBadge">练习模式</span>
+        <span class="counter" id="counter"></span>
+        <span class="live" id="liveScore" hidden></span>
+      </div>
+      <div class="quiz-tools">
+        <span class="timer" id="timer">00:00</span>
+        <button type="button" class="linkbtn" id="submitBtn" hidden>交卷</button>
+        <button type="button" class="linkbtn" id="quitBtn">退出</button>
+      </div>
+    </div>
+    <div class="progress" role="progressbar" aria-label="答题进度"><div id="progressFill"></div></div>
+    <article class="qcard" id="qcard"></article>
+    <div class="qnav">
+      <button type="button" class="btn btn-ghost" id="prevBtn">上一题</button>
+      <span class="navhint" id="navHint"></span>
+      <button type="button" class="btn btn-primary" id="nextBtn">下一题</button>
+    </div>
+  </section>
+
+  <!-- ================= 结果页 ================= -->
+  <section class="screen" id="screen-result" hidden>
+    <div id="result"></div>
+  </section>
+
+</div>
+
+<script>
+/* ======================= 题库 ======================= */
+const CHAPTERS = [
+  {"n": 1, "name": "导论 · 马克思主义总论"},
+  {"n": 2, "name": "唯物论 · 物质与意识"},
+  {"n": 3, "name": "唯物辩证法"},
+  {"n": 4, "name": "认识论 · 实践与真理"},
+  {"n": 5, "name": "唯物史观"},
+  {"n": 6, "name": "政治经济学"},
+  {"n": 7, "name": "科学社会主义"}
+];
+
+const QUESTIONS = [
+  {"c": 1, "t": "single", "q": "人类进入21世纪，英国广播公司(BBS)在全球范围内进行“千年思想家”网评，名列榜首的是( )", "o": ["马克思", "达尔文", "牛顿", "爱因斯坦"], "a": [0]},
+  {"c": 1, "t": "single", "q": "对待马克思主义的正确态度应当是( )", "o": ["绝对信仰，一切照办", "既要信仰，又要怀疑", "看其是否有用", "既要坚持，又要发展"], "a": [3]},
+  {"c": 1, "t": "single", "q": "马克思主义产生的阶级基础和实践基础( )", "o": ["工人运动得到了“农民的合唱”", "资本主义的剥削和压迫", "工人罢工和起义", "无产阶级作为一支独立的政治力量登上了历史舞台"], "a": [3]},
+  {"c": 1, "t": "single", "q": "马克思主义诞生的标志，是( )的发表。", "o": ["《资本论》", "《关于费尔巴哈的提纲》", "《共产党宣言》", "《德意志意识形态》"], "a": [2]},
+  {"c": 1, "t": "single", "q": "马克思主义中国化最新理论成果是( )", "o": ["科学发展观", "邓小平理论", "习近平新时代中国特色社会主义思想", "“三个代表”重要思想"], "a": [2]},
+  {"c": 1, "t": "single", "q": "以下哪一项不是马克思主义中国化的成果( )", "o": ["习近平新时代中国特色社会主义思想", "毛泽东思想", "邓小平理论", "列宁主义"], "a": [3]},
+  {"c": 1, "t": "multi", "q": "马克思主义理论体系不可分割的三个主要组成部分是( )", "o": ["自然辩证法", "科学社会主义", "马克思主义哲学", "马克是主义政治经济学"], "a": [1, 2, 3]},
+  {"c": 1, "t": "multi", "q": "作为马克思主义产生阶级基础的19世纪三大工人起义是( )", "o": ["1838年在英国爆发的延续十余年的宪章运动", "1831年和1834法国里昂工人两次起义", "1844年德国西里西亚纺织工人起义", "巴黎公社"], "a": [0, 1, 2]},
+  {"c": 1, "t": "multi", "q": "马克思主义产生的直接理论渊源是( )", "o": ["英国古典政治经济学", "法国启蒙思想", "法国英国的空想社会主义", "德国古典哲学"], "a": [0, 2, 3]},
+  {"c": 1, "t": "multi", "q": "马克思恩格斯最重要的理论贡献是( )", "o": ["劳动价值论", "剩余价值学说", "辩证法", "唯物史观"], "a": [1, 3]},
+  {"c": 2, "t": "single", "q": "恩格斯认为，全部哲学、特别是近代哲学的重大的基本问题是( )", "o": ["人与周围世界的基本联系问题", "思维和存在的关系问题", "哲学与人类生存活动之间的内在联系问题", "关于人的本质问题"], "a": [1]},
+  {"c": 2, "t": "single", "q": "哲学基本问题的第一方面即物质与精神何者为第一性的问题是( )", "o": ["区分唯物主义和唯心主义的标准", "区分一元论与二元论的标准", "区分唯物史观和唯心史观的标准", "区分辩证法与形而上学的标准"], "a": [0]},
+  {"c": 2, "t": "single", "q": "肯定思维和存在有同一性，这是( )", "o": ["唯物辩证法观点", "可知论的观点", "形而上学观点", "唯心主义观点"], "a": [1]},
+  {"c": 2, "t": "single", "q": "在哲学上划分可知论与不可知论的标准是( )", "o": ["对世界本原问题的不同回答", "对意识是否具有能动作用的不同回答", "是否承认思维与存在的同一性", "是否承认世界的统一性"], "a": [2]},
+  {"c": 2, "t": "single", "q": "把世界万物的本原归结为某种或某几种具体物质形态的观点是( )", "o": ["辩证唯物主义", "形而上学唯物主义", "唯心主义", "朴素唯物主义"], "a": [3]},
+  {"c": 2, "t": "single", "q": "“吾心便是宇宙，宇宙即是吾心”是( )", "o": ["主观唯心主义观点", "古代朴素唯物主义观点", "客观唯心主义观点", "形而上学唯物主义观点"], "a": [0]},
+  {"c": 2, "t": "single", "q": "“蝉噪林逾静，鸟鸣山更幽”，这句诗体现了哲学上的什么道理( )", "o": ["运动和静止是相互统一的", "运动和静止都是绝对的", "动即是静，静即是动", "运动和静止都是相对的"], "a": [0]},
+  {"c": 2, "t": "single", "q": "“坐地日行八万里，巡天遥看一千河”，这一著名诗句包含的哲理是( )", "o": ["运动的绝对性和静止的相对性的统一", "时空的无限性和有限性的统一", "物质运动无限性和有限性的统一", "物质运动的客观性和时空的主观性的统一"], "a": [0]},
+  {"c": 2, "t": "single", "q": "运动与静止的辩证关系是指( )", "o": ["运动和静止都是绝对的", "动即是静，静即是动", "运动和静止都是相对的", "静中有动，动中有静"], "a": [3]},
+  {"c": 2, "t": "single", "q": "( )是自然存在与社会存在区分和统一的基础。", "o": ["运动", "实践", "物质", "意识"], "a": [1]},
+  {"c": 2, "t": "single", "q": "意识对物质具有能动反作用，它可以通过指导实践( )", "o": ["改变历史规律", "创造自然规律", "创造宇宙万物", "改造客观世界"], "a": [3]},
+  {"c": 2, "t": "single", "q": "下列观点中属于客观唯心主义的是( )", "o": ["存在就是被感知", "万物皆备于我", "人是万物的尺度", "世界是绝对精神的表现"], "a": [3]},
+  {"c": 2, "t": "single", "q": "贝克莱断言“真理存在于观念中”的观点属于( )", "o": ["辩证唯物主义", "机械唯物主义", "主观唯心主义", "客观唯心主义"], "a": [2]},
+  {"c": 2, "t": "multi", "q": "下列观点中属于主观唯心主义的是( )", "o": ["物是感觉的复合", "宇宙便是吾心，吾心便是宇宙", "上帝之言即是真理", "人是万物的尺度"], "a": [0, 1, 3]},
+  {"c": 2, "t": "multi", "q": "我国古代哲学家王夫之认为:“动静者，乃阴阳之动静也。”“皆本物之固然。”“静者静动，非不动也。”“静即含动，动不含静。”“动、静，皆动也。”这在哲学上表达了( )", "o": ["运动和静止都是物质的固有属性", "静止是运动的特殊状态，是缓慢不显著的运动", "静止是相对的，运动是绝对的", "运动是静止的总和"], "a": [1, 2]},
+  {"c": 3, "t": "single", "q": "唯物辩证法的总特征是( )", "o": ["对立统一规律", "辩证矛盾", "联系和发展", "运动和相对静止"], "a": [2]},
+  {"c": 3, "t": "single", "q": "有一首描述在战争中缺了钉子的马掌会导致国家灭亡的童谣:“钉子缺，蹄铁卸，战马蹶;战马蹶，骑士绝;骑士绝，战事折;战事折，国家灭。”这首童谣包含的哲学原理是( )", "o": ["事物是变化的", "事物的量变引起质变", "事物的现象是本质的表现", "事物是普遍联系的"], "a": [3]},
+  {"c": 3, "t": "single", "q": "“沉舟侧畔千帆过，病树前头万木春”;“芳林新叶催陈叶，流水前波让后波”。这两句诗包含的哲学道理是 ( )", "o": ["矛盾是事物发展的动力", "新事物代替旧事物是事物发展的总趋势", "事物是本质和现象的统一", "事物的发展是量变和质变的统一"], "a": [1]},
+  {"c": 3, "t": "single", "q": "唯物辩证法认为，新旧事物区别的根本标志在于 ( )", "o": ["它们是否同历史发展的必然趋势相符合", "它们在形式上是否新颖", "人们是否认可它们", "它们出现时间的先后"], "a": [0]},
+  {"c": 3, "t": "single", "q": "规律是揭示事物运动发展的( )", "o": ["现象间不稳定的联系", "本质的、必然的联系", "偶然的、非本质联系", "主观的、习惯性联系"], "a": [1]},
+  {"c": 3, "t": "single", "q": "荀子讲“天行有常，不为尧存，不为桀亡”，这句话表明( )", "o": ["规律是任意的", "规律是能动的", "规律是变化的", "规律是客观的"], "a": [3]},
+  {"c": 3, "t": "single", "q": "唯物辩证法体系的实质和核心是( )", "o": ["质量互变规律", "联系和发展", "否定之否定规律", "对立统一规律"], "a": [3]},
+  {"c": 3, "t": "single", "q": "矛盾的基本属性是( )", "o": ["绝对性和相对性", "变动性和稳定性", "斗争性和同一性", "普遍性和特殊性"], "a": [2]},
+  {"c": 3, "t": "single", "q": "“祸兮福之所倚，福兮祸之所伏”这是( )", "o": ["主观唯心主义的观点", "形而上学的观点", "辩证法的观点", "庸俗唯物主义的观点"], "a": [2]},
+  {"c": 3, "t": "single", "q": "“安而不忘危，存而不忘亡，治而不忘乱”，这句话给我们的哲学启示是:( )", "o": ["要透过现象看本质", "矛盾双方在一定条件下相互转化", "事物的本质具有不确定性", "矛盾的主要方面决定事情的性质"], "a": [1]},
+  {"c": 3, "t": "single", "q": "下列命题中违反辩证法思想的是( )", "o": ["祸兮福之所倚，福兮祸之所伏", "道之大原出于天，天不变，道亦不变", "荣枯代谢而弥见其新", "易穷则变，变则通，通则久"], "a": [1]},
+  {"c": 3, "t": "single", "q": "中国历史上著名的战例“围魏救赵”被列为用兵三十六计第二计。此计妙就妙在孙膑善于“牵牛鼻子”。牵牛要牵牛鼻子，用哲学语言来说，就是要善于( )", "o": ["抓主要矛盾", "抓住矛盾的主要方面", "把握矛盾", "分清主流和支流"], "a": [0]},
+  {"c": 3, "t": "single", "q": "“不积跬步无以至千里，不积小流无以成江海”的哲学依据是( )", "o": ["质量互变规律", "对立统一规律", "否定之否定规律", "矛盾普遍性和特殊性辩证关系原理"], "a": [0]},
+  {"c": 3, "t": "single", "q": "在马克思主义普遍原理指导下，从中国的基本国情出发，走建设有中国特色社会主义道路。这体现了( )", "o": ["事物发展的前进性和曲折性的统一", "事物发展的量变和质变的统一", "矛盾的普遍性和特殊性的统一", "矛盾的同一性和斗争性的统一"], "a": [2]},
+  {"c": 3, "t": "single", "q": "2018年五四青年节，习近平总书记来到北京大学进行考察，谈到要办好中国特色的世界一流大学。既要有中国特色，又是世界的一流大学体现了( )", "o": ["事物发展的前进性和曲折性的统一", "矛盾的普遍性和特殊性的统一", "矛盾的同一性和斗争性的统一", "事物发展的量变和质变的统一"], "a": [1]},
+  {"c": 3, "t": "single", "q": "辩证法的否定即“扬弃”，它的含义是指( )", "o": ["纯粹的否定", "抛弃", "事物中好的方面和坏的方面的组合", "既克服又保留"], "a": [3]},
+  {"c": 3, "t": "single", "q": "“在对现存事物的肯定的理解中同时包含着对现存事物的否定的理解，即对现存事物必然灭亡的理解。”这是一种( )", "o": ["辩证法的观点", "相对主义的观点", "形而上学的观点", "诡辩论的观点"], "a": [0]},
+  {"c": 3, "t": "single", "q": "马克思主义的活的灵魂是( )", "o": ["具体问题具体分析", "以人为本", "一切从群众中来", "改造世界"], "a": [0]},
+  {"c": 3, "t": "single", "q": "“历史从哪里开始，思想进程也应当从哪里开始”，这体现的思维方法是( )", "o": ["分析与综合", "归纳与演绎", "抽象与具体", "逻辑与历史相统一"], "a": [3]},
+  {"c": 3, "t": "multi", "q": "唯物辩证法认为，联系具有( )", "o": ["条件性", "普遍性", "多样性", "客观性"], "a": [0, 1, 2, 3]},
+  {"c": 3, "t": "multi", "q": "恩格斯说:“当我们深思熟虑地考察自然界或人类历史或我们自己的精神活动的时候，首先呈现在我们眼前的，是一幅由种种联系和相互作用无穷无尽地交织起来的画面。”这段话所包含的辩证法观点有( )", "o": ["世界是一个相互联系的统一整体", "联系是客观世界的本性", "一切事物都处于相互联系之中", "联系既是普遍的又是复杂多样的"], "a": [0, 1, 2, 3]},
+  {"c": 3, "t": "multi", "q": "下列选项中，体现发展的实质的有( )", "o": ["培育出新优质品种", "原始社会的公有制经过私有制到社会主义的公有制", "因祸得福，祸福相依", "无产阶级专政代替资产阶级专政"], "a": [0, 1, 3]},
+  {"c": 3, "t": "multi", "q": "在下列命题中包含矛盾分析法的有:( )", "o": ["“好刚要用在刀刃上”、“打蛇打七寸”", "“执两用中”、“尚和去同”", "“循规蹈矩”、“墨守成规”", "“因地制宜”、“量体裁衣”"], "a": [0, 1, 3]},
+  {"c": 3, "t": "multi", "q": "下列思想体现了中国传统哲学矛盾观的是( )", "o": ["“和二为一”", "“万物莫不有对”", "“君子和而不同，小人同而不和”", "“一分为二”"], "a": [0, 1, 2, 3]},
+  {"c": 3, "t": "multi", "q": "下列命题中包含辩证法思想的有( )", "o": ["易穷则变，变则通，通则久", "道之大原出于天，天不变，道亦不变", "祸兮福之所倚，福兮祸之所伏", "荣枯代谢而弥见其新"], "a": [0, 2, 3]},
+  {"c": 3, "t": "multi", "q": "下列格言或成语中，体现质量互变规律的有( )", "o": ["九层之台，起于垒土", "千里之堤，溃于蚁穴", "月晕而风，础润而雨", "有无相生，前后相随"], "a": [0, 1]},
+  {"c": 3, "t": "multi", "q": "“此亦彼也，彼亦此也”，这种说法 ( )", "o": ["是一种相对主义的观点", "符合事物普遍联系的观点", "是一种诡辩论的观点", "是一种辩证法的观点"], "a": [0, 2]},
+  {"c": 3, "t": "multi", "q": "辩证否定观的基本内容是( )", "o": ["辩证否定的实质是“扬弃”", "否定是新旧事物联系的环节", "否定是事物发展的环节", "否定是事物的自我否定"], "a": [0, 1, 2, 3]},
+  {"c": 3, "t": "multi", "q": "习近平强调，全面深化改革要有系统谋划，“必须更加注重改革的系统性、整体性、协同性，统筹推进重要领域和关键环节的改革”、“注重改革措施整体效果，防止畸重畸轻、单兵突进、顾此失彼”这体现了唯物辩证法中的哪些要求( )", "o": ["坚持两点论和重点论的统一", "学会抓主要矛盾", "将世界看作普遍联系的统一整体", "要看到矛盾的特殊性"], "a": [0, 1, 2, 3]},
+  {"c": 4, "t": "single", "q": "实践是指( )", "o": ["个人的生活活动", "人类能动地改造世界的社会性的物质活动", "一切生物适应环境的活动", "一切利于自己的活动"], "a": [1]},
+  {"c": 4, "t": "single", "q": "列宁讲“实践具有高于理论的品格”，这是因为:( )", "o": ["实践具有直接现实性", "实践具有自觉性", "实践具有社会历史性", "实践具有主体性"], "a": [0]},
+  {"c": 4, "t": "single", "q": "辩证唯物主义认识论中的客体是指( )", "o": ["客观存在的事物总和", "自然界和人类社会", "实践和认识活动所指向的对象", "物质世界的一切事物"], "a": [2]},
+  {"c": 4, "t": "single", "q": "人类最基本的实践活动是( )", "o": ["处理人与自然之间的生产关系实践", "以观察和实验为内容的科学活动", "处理人与人交往的社会关系的实践", "处理思维和存在之间关系的实践"], "a": [0]},
+  {"c": 4, "t": "single", "q": "下列活动中，属于最基本的实践活动是( )", "o": ["科学家进行科学试验", "大学生进行社会调查", "运动员进行体育活动", "农民耕种农作物"], "a": [3]},
+  {"c": 4, "t": "single", "q": "辩证唯物主义认识论的首要的和基本的观点是( )", "o": ["实践的观点", "普遍联系的观点", "唯物主义的观点", "矛盾的观点"], "a": [0]},
+  {"c": 4, "t": "single", "q": "“纸上得来总觉浅，绝知此事要躬行” 这里是强调( )", "o": ["读书不能获得真知", "认识是实践的目的", "实践是认识的目的", "实践是认识的来源"], "a": [3]},
+  {"c": 4, "t": "single", "q": "“问渠哪得清如许，为有源头活水来”，这句话给我们的哲学启示是:( )", "o": ["要透过现象看本质", "认识是实践的目的", "实践是认识的来源", "事物的本质具有不确定性"], "a": [2]},
+  {"c": 4, "t": "single", "q": "“认识论上两条根本对立的路线是( )", "o": ["能动反映论与直观反映论", "“从物到感觉和思想”与“从思想和感觉到物”", "辩证法与形而上学", "可知论与不可知论"], "a": [1]},
+  {"c": 4, "t": "single", "q": "旧唯物主义认识论的缺点( )", "o": ["离开实践和辩证法考察人的认识问题", "不坚持反映论", "动摇于可知论和不可知论之间", "认识停留在感性认识阶段"], "a": [0]},
+  {"c": 4, "t": "single", "q": "辩证唯物主义认识论是( )", "o": ["能动的反映论", "唯理论", "先验论", "直观、消极反映论"], "a": [0]},
+  {"c": 4, "t": "single", "q": "感性认识是 ( )", "o": ["认识初级阶段的生动直观", "认识运动的最终完成阶段", "包括表象、判断、推理三种形式", "抽象思维阶段"], "a": [0]},
+  {"c": 4, "t": "single", "q": "感性认识和理性认识的根本区别在于( )", "o": ["感性认识反映事物的现象，理性认识则反映事物的本质", "感性认识来源于社会实践，理性认识则来源于抽象思维", "感性认识产生于日常生活，理性认识则产生于科学实验", "感性认识包含错误，理性认识则完全正确"], "a": [0]},
+  {"c": 4, "t": "single", "q": "理性认识是 ( )", "o": ["逻辑一致不包含矛盾的认识", "认识初级阶段的生动直观", "包括概念、判断、推理三种形式", "认识运动的最终完成阶段"], "a": [2]},
+  {"c": 4, "t": "single", "q": "感性认识和理性认识统一的基础是( )", "o": ["社会发展规律", "物质统一性", "社会实践", "客观物质世界"], "a": [2]},
+  {"c": 4, "t": "single", "q": "人类认识发展的道路和基本规律是( )", "o": ["由感性认识到理性认识，再由理性认识到感性认识的循环往复", "实践、认识、再实践、再认识的循环往复以至无穷的辩证发展", "认识、实践、认识的循环反复", "由实践到认识，由认识到实践的两次飞跃"], "a": [1]},
+  {"c": 4, "t": "single", "q": "所谓真理的客观性，主要是指( )", "o": ["人的认识对象的客观属性", "主观对客观的反映", "客观事实和客观规律", "对客观事物及其规律的正确反映"], "a": [3]},
+  {"c": 4, "t": "single", "q": "马克思主义认为认为，真理是( )", "o": ["客观的、一元的", "相对的、多元的", "主观的、一元的", "客观的、多元的"], "a": [0]},
+  {"c": 4, "t": "single", "q": "“真理和谬误的对立，只是在非常有限的范围内才有意义”是( )", "o": ["唯物辩证法的观点", "相对主义的观点", "形而上学的观点", "诡辩论的观点"], "a": [0]},
+  {"c": 4, "t": "single", "q": "真理的相对性应理解为( )", "o": ["真理和谬误之间没有确定的界限", "真理的标准是多重的", "对同一对象不同的乃至对立的认识都是真理", "真理有待扩展和深化"], "a": [3]},
+  {"c": 4, "t": "single", "q": "马克思主义认为，主客体之间的价值关系是指( )", "o": ["主体对客体的能动反映", "客体对于主体的积极意义", "主体对客体的改造和变革的结果", "主体对客体的物质欲望和要求"], "a": [1]},
+  {"c": 4, "t": "single", "q": "党的思想路线的核心是( )", "o": ["一切从实际出发", "在实践中检验和发展真理", "理论联系实际", "实事求是"], "a": [3]},
+  {"c": 4, "t": "multi", "q": "实践活动的特点表现在它是( )", "o": ["社会性的活动", "精神的活动", "能动地改造世界的活动", "物质的活动"], "a": [0, 2, 3]},
+  {"c": 4, "t": "multi", "q": "实践和认识的关系表现为( )", "o": ["实践对认识起决定作用", "认识对实践有指导作用", "实践是认识的基础", "实践对认识起指导作用"], "a": [0, 1, 2]},
+  {"c": 4, "t": "multi", "q": "旧唯物主义认识论的缺点( )", "o": ["离开了社会实践来考察人的认识问题", "动摇于可知论和不可知论之间", "认识停留在感觉上", "离开辩证法考察人的认识问题"], "a": [0, 3]},
+  {"c": 4, "t": "multi", "q": "感性认识向理性认识飞跃的条件是( )", "o": ["要占有十分丰富的材料", "要有合乎实际的感性材料", "只需要有天赋的聪明才智", "要对感性材料进行加工"], "a": [0, 1, 3]},
+  {"c": 4, "t": "multi", "q": "“感觉到了的东西我们不能立刻理解它，只有理解了的东西,才能更深刻地感觉它”，这一观点说明( )", "o": ["感性认识有待于上升为理性认识", "感性认识具有局限性", "感性认识是不可靠的", "事物的本质与感性、经验毫无关系"], "a": [0, 1, 2], "note": "平台标准答案为 ABC。注：C 项「感性认识是不可靠的」表述不严谨——教材认为感性认识是可靠的但具有局限性，通常应选 AB。"},
+  {"c": 4, "t": "multi", "q": "一个正确思想，往往需要经历由实践到认识、认识到实践的多次反复才能形成，这是因为( )", "o": ["认识是一个过程", "事物的本质的暴露是一个过程", "认识主体存在着自身的局限性", "人的认识受社会历史条件的限制"], "a": [0, 1, 2, 3]},
+  {"c": 4, "t": "multi", "q": "绝对真理和相对真理的辩证关系是( )", "o": ["同一真理的两种性质", "绝对真理寓于相对真理之中", "相对真理含有绝对真理的成分", "它们是人的认识的至上性和非至上性的表现"], "a": [0, 1, 2, 3]},
+  {"c": 4, "t": "multi", "q": "实践是检验真理的唯一标准，在于( )", "o": ["实践是联系主观和客观的桥梁", "实践是主观见之于客观的活动", "实践具有直接现实性的品格", "实践具有普遍性的特点"], "a": [0, 1, 2, 3]},
+  {"c": 4, "t": "multi", "q": "真理和价值的关系是( )", "o": ["真理与价值辩证统一的", "真理是客观的，价值是主观的，无法统一", "真理与价值存在根本的对立", "真理与价值相互引导，相互渗透"], "a": [0, 3]},
+  {"c": 4, "t": "multi", "q": "认识世界和改造世界是辩证的统一，表现在( )", "o": ["认识的任务不仅在于解释世界，更重要的在于改造世界", "认识的任务归根到底在于解释世界", "认识和改造客观世界的过程也是认识和改造主观世界的过程", "要有效地改造世界，必须正确地认识世界"], "a": [0, 2, 3]},
+  {"c": 5, "t": "single", "q": "划分唯物史观与唯心史观的根据是( )", "o": ["是否承认社会历史的规律性", "是否承认阶级斗争", "是否承认社会存在决定社会意识", "是否承认社会意识的能动作用"], "a": [2]},
+  {"c": 5, "t": "single", "q": "社会历史发展的决定性力量是( )", "o": ["英雄诞生", "地理因素", "生产方式", "人口因素"], "a": [2]},
+  {"c": 5, "t": "single", "q": "社会意识相对独立性的最突出表现是它( )", "o": ["同社会经济的发展具有不平衡性", "对社会存在具有能动的反作用", "具有历史的继承性", "同社会存在发展的不同步性"], "a": [1]},
+  {"c": 5, "t": "single", "q": "区分社会经济时代的客观依据是( )", "o": ["生产工具", "科学技术", "生产资料所有制", "在生产中人与人的关系"], "a": [0]},
+  {"c": 5, "t": "single", "q": "生产力的基本要素不包括( )", "o": ["劳动权利", "劳动资料", "劳动者", "劳动对象"], "a": [0]},
+  {"c": 5, "t": "single", "q": "生产关系的基础是 ( )", "o": ["人们在生产中的地位及相互关系", "生产资料所有制形式", "产品归谁所有", "经济基础"], "a": [1]},
+  {"c": 5, "t": "single", "q": "“手推磨产生的是封建主的社会，蒸汽磨产生的是工业资本家的社会”，这句话揭示了( )", "o": ["科学技术是第一生产力", "生产力决定生产关系", "物质生产的发展需要生产工具的进步", "社会形态的更替有其一定的顺序性"], "a": [1]},
+  {"c": 5, "t": "single", "q": "唯物史观认为人类社会的基本矛盾是( )", "o": ["落后的社会生产与人们日益增长的物质文化需要之间的矛盾", "生产力与生产关系之间、经济基础与上层建筑之间的矛盾", "工农之间、城乡之间、脑力劳动与体力劳动之间的矛盾", "生产与消费之间、供给与需求之间的矛盾"], "a": [1]},
+  {"c": 5, "t": "single", "q": "我国当前的社会主要矛盾是( )", "o": ["人民日益增长的美好生活需要和不平衡不充分发展之间的矛盾", "生产力与生产关系之间、经济基础与上层建筑之间的矛盾", "工农之间、城乡之间、脑力劳动与体力劳动之间的矛盾", "落后的社会生产与人们日益增长的物质文化需要之间的矛盾"], "a": [0]},
+  {"c": 5, "t": "single", "q": "历史唯物主义认为，推动阶级社会发展的直接动力是( )", "o": ["物质生活资料的生产方式", "社会的物质文明", "阶级斗争", "经济基础和上层建筑的矛盾运动"], "a": [2]},
+  {"c": 5, "t": "single", "q": "社会革命根源于( )", "o": ["先进思想和革命理论的传播", "社会基本矛盾的尖锐化", "人口太多", "少数英雄人物组织暴动"], "a": [1]},
+  {"c": 5, "t": "single", "q": "社会主义改革的根本目的在于( )", "o": ["解放和发展生产力", "完善社会主义制度", "实现社会公平", "改变社会主义制度"], "a": [0]},
+  {"c": 5, "t": "single", "q": "“蒸汽、电力和自动纺织机甚至是比巴尔贝斯、拉斯拜尔和布朗基诸位公民更危险万分的革命家。”这一论断的含义是( )", "o": ["科技革命对变革社会制度具有直接的决定作用", "科技革命是对统治阶级的极大威胁", "科技革命极大推动了社会历史的进步", "滥用科技革命的成果会对人类造成“危险”"], "a": [2]},
+  {"c": 5, "t": "single", "q": "人民群众对历史发展具有决定作用，主要是因为( )", "o": ["他们是社会生产力的体现者", "他们是勤劳的生产群众", "他们占人口的绝大多数", "他们是先进思想精英"], "a": [0]},
+  {"c": 5, "t": "single", "q": "人民群众最稳定的主体部分是指( )", "o": ["从事物质资料生产的劳动群众", "先进思想精英", "人口的绝大多数", "是社会生产力的体现者"], "a": [0]},
+  {"c": 5, "t": "single", "q": "正确评价历史人物的方法是( )", "o": ["道德评价方法", "古为今用方针", "彻底批判的革命精神", "历史分析和阶级分析方法"], "a": [3]},
+  {"c": 5, "t": "multi", "q": "社会意识的相对独立性表现为( )", "o": ["它与社会经济水平之间发展上的不平衡性", "它的发展往往受到社会生活的各种物质条件的影响", "它的发展往往具有历史继承性", "它的发展变化与社会存在的发展变化不完全同步"], "a": [0, 2, 3]},
+  {"c": 5, "t": "multi", "q": "科学技术也是生产力，因为( )", "o": ["它能引起劳动对象的变革，促进劳动者素质的提高", "它可以提高劳动生产率", "它属于上层建筑", "它可以提高管理效率"], "a": [0, 1, 3]},
+  {"c": 5, "t": "multi", "q": "在生产力和生产关系的相互关系中( )", "o": ["生产力决定生产关系", "生产关系决定生产力", "适合生产力状况的生产关系推动生产力的发展", "生产力决定生产关系，生产关系也决定生产力"], "a": [0, 2]},
+  {"c": 5, "t": "multi", "q": "经济基础对上层建筑的决定作用，主要表现在( )", "o": ["经济基础决定上层建筑是否包括自然科学", "经济基础决定上层建筑是否具有反作用", "经济基础决定上层建筑的产生、变化与发展", "经济基础决定上层建筑的性质"], "a": [2, 3]},
+  {"c": 5, "t": "multi", "q": "马克思说:“无论哪一种社会形态，在它所能容纳的全部生产力发挥出来以前，是决不会灭亡的;而新的更高的生产关系，在它存在的物质条件在旧社会的胞胎里成熟以前，是决不会出现的。”这段话说明( )", "o": ["社会形态总是具体的、历史的", "一种新的生产关系的产生需要客观的物质条件的成熟", "无论哪一种社会形态，当它还能够促进生产力发展时，是不会灭亡的", "生产力的发展是促使社会形态更替的最终原因"], "a": [0, 1, 2, 3]},
+  {"c": 5, "t": "multi", "q": "中国社会从半殖民地半封建社会飞跃到社会主义社会的历史说明，社会形态的更替是( )", "o": ["客观必然性和人们历史选择性的统一", "无规律可寻的", "具有多样性的", "顺序性与跨越性的统一"], "a": [0, 2, 3]},
+  {"c": 5, "t": "multi", "q": "历史发展是“合力”作用的结果，这就是说( )", "o": ["历史发展的因素是复杂的", "社会中的每个人都是“合力”的一部分", "历史发展是无法认识的", "历史发展无规律可循"], "a": [0, 1]},
+  {"c": 5, "t": "multi", "q": "正确评价历史人物的方法是( )", "o": ["历史分析方法", "古为今用方针", "彻底批判的革命精神", "阶级分析方法"], "a": [0, 3]},
+  {"c": 6, "t": "single", "q": "商品经济产生和存在的一般基础和条件是( )", "o": ["企业内部分工", "自然分工", "社会分工", "体力劳动和脑力劳动分工"], "a": [2]},
+  {"c": 6, "t": "single", "q": "商品的二因素是指( )", "o": ["使用价值和价值", "价值和交换价值", "价值和价格", "使用价值和价格"], "a": [0]},
+  {"c": 6, "t": "single", "q": "具体劳动和抽象劳动的矛盾根源于( )", "o": ["个别劳动时间和社会必要劳动时间的矛盾", "剩余劳动和必要劳动的矛盾", "私人劳动和社会劳动的矛盾", "使用价值和价值的矛盾"], "a": [2]},
+  {"c": 6, "t": "single", "q": "社会必要劳动时间是在现有的社会正常生产条件下，在社会平均劳动熟练程度和劳动强度下制造某种使用价值所需要的劳动时间，它是以( )", "o": ["简单劳动为尺度的", "个别劳动为尺度的", "具体劳动为尺度的", "复杂劳动为尺度的"], "a": [0]},
+  {"c": 6, "t": "single", "q": "私有制商品经济的基本矛盾是( )", "o": ["实用价值与价值的矛盾", "私人劳动和社会劳动的矛盾", "简单劳动和复杂劳动的矛盾", "市场与计划的矛盾"], "a": [1]},
+  {"c": 6, "t": "single", "q": "货币转化为资本的条件是( )", "o": ["科学技术的发展", "社会分工的出现", "资本家的出现", "劳动力成为商品"], "a": [3]},
+  {"c": 6, "t": "single", "q": "劳动力作为商品的特殊性体现在( )", "o": ["其使用价值是价值的源泉", "具有使用价值和价值", "其价值是使用价值的源泉", "具有交换价值"], "a": [0]},
+  {"c": 6, "t": "single", "q": "货币与资本的本质区别是( )", "o": ["资本功能比货币多", "资本能增殖而货币不能增殖", "货币能增殖而资本不能增殖", "货币功能比资本多"], "a": [1]},
+  {"c": 6, "t": "single", "q": "资本的本质是( )", "o": ["带来剩余价值的货币", "带来剩余价值的价值", "用于购买的货币", "一种社会关系"], "a": [1]},
+  {"c": 6, "t": "single", "q": "绝对剩余价值的产生是( )", "o": ["靠延长工作日增加剩余劳动时间的结果", "工作日不变缩短必要劳动时间的结果", "全社会劳动生产率提高的结果", "个别企业提高劳动生产率的结果"], "a": [0]},
+  {"c": 6, "t": "single", "q": "资本循环的三种职能形式是( )", "o": ["固定资本、流动资本、生产资本", "货币资本、生产资本、商品资本", "不变资本、可变资本、流通资本", "产业资本、商业资本、借贷资本"], "a": [1]},
+  {"c": 6, "t": "single", "q": "利润是( )", "o": ["成本价格的转化形式", "商品价值的转化形式", "剩余价值的转化形式", "新价值的转化形式"], "a": [2]},
+  {"c": 6, "t": "single", "q": "资本主义经济危机的实质是( )", "o": ["生产过剩的危机", "生产绝对过剩的危机", "生产相对过剩的危机", "生产不足的危机"], "a": [2]},
+  {"c": 6, "t": "single", "q": "垄断组织的最简单的形式是( )", "o": ["托拉斯", "辛迪加", "康采恩", "短期价格协定"], "a": [3]},
+  {"c": 6, "t": "single", "q": "垄断统治形成后，垄断与竞争的关系是( )", "o": ["垄断改变了竞争的资本主义性质", "垄断限制了竞争", "垄断消除了竞争", "垄断与竞争并存使竞争更剧烈"], "a": [3]},
+  {"c": 6, "t": "single", "q": "金融寡头在经济上的统治，主要是通过( )", "o": ["人事联合制", "参与制", "竞争吞并制", "“个人联合”制"], "a": [1]},
+  {"c": 6, "t": "single", "q": "垄断利润的获得，主要是通过( )", "o": ["市场调节实现的", "自由竞争实现的", "行政干预实现的", "垄断价格实现的"], "a": [3]},
+  {"c": 6, "t": "single", "q": "国家垄断资本主义能够( )", "o": ["消灭私人垄断资本", "实行计划经济、消灭经济危机", "在不改变资本主义制度前提下，对生产关系进行某些调整", "从根本上解决资本主义基本矛盾"], "a": [2]},
+  {"c": 6, "t": "single", "q": "以下不属于当代资本主义新变化的是( )", "o": ["改变资本主义生产关系的本质", "重视国家对经济的干预", "实行经济民主、倡导社会公平", "重视职工参与管理"], "a": [0]},
+  {"c": 6, "t": "single", "q": "当代资本主义在政治制度上的变化表现在( )", "o": ["国家行政机构的权限不断削弱", "国家行政机构成为市场经济的看门人", "国家行政机构的权限不断加强", "国家行政机构成为市场经济的主体"], "a": [2]},
+  {"c": 6, "t": "single", "q": "当代资本主义新变化的根本推动力是( )", "o": ["科学技术革命和生产力的发展", "社会主义制度初步显示的优越性", "工人阶级争取自身权利和利益的斗争", "主张改良主义的政党对资本主义制度的改革"], "a": [0]},
+  {"c": 6, "t": "single", "q": "资本主义国家调节经济活动的实质是( )", "o": ["消灭经济危机", "维护资产阶级整个阶级的经济利益", "实现共同富裕", "实现社会公平"], "a": [1]},
+  {"c": 6, "t": "multi", "q": "商品经济产生的基本条件是( )", "o": ["社会分工", "生产资料和劳动产品属于不同的所有者", "多种所有制形式的产生", "劳动分工"], "a": [0, 1]},
+  {"c": 6, "t": "multi", "q": "商品的使用价值和价值的关系是( )", "o": ["价值的存在要以使用价值的存在为前提", "价值寓于商品的使用价值之中", "使用价值是价值的物质承担者", "使用价值的存在要以价值的存在为前提"], "a": [0, 1, 2]},
+  {"c": 6, "t": "multi", "q": "货币的基本职能( )", "o": ["价值尺度", "流通手段", "世界货币", "贮藏和支付手段"], "a": [0, 1, 2, 3], "note": "平台标准答案为 ABCD。注：教材中货币的基本职能是价值尺度与流通手段（AB）；贮藏手段、支付手段、世界货币属于货币的其他职能。"},
+  {"c": 6, "t": "multi", "q": "劳动力商品的价值包括( )", "o": ["劳动者所创造的价值", "维持劳动者自身生存所必需的生活资料的价值", "维持劳动者家属所必需的生活资料的价值", "劳动者接受教育训练所支出的费用"], "a": [1, 2, 3]},
+  {"c": 6, "t": "multi", "q": "资本输出对输出国的作用有( )", "o": ["可获得大量的利润和利息", "可以使金融资本的银行网遍布全世界", "可以控制输入国的经济、政治、军事", "可以扩大商品出口"], "a": [0, 1, 2, 3]},
+  {"c": 6, "t": "multi", "q": "战后发达资本主义国家实行的重大体制改革和政策调整包括( )", "o": ["建立社会保障制度", "推行企业民主，实现劳资合作", "实行职工持股", "实行部分国有化"], "a": [0, 1, 2, 3]},
+  {"c": 7, "t": "single", "q": "科学社会主义创立的理论依据是( )", "o": ["英国古典政治经济学", "德国古典哲学", "空想社会主义学说", "唯物史观和剩余价值学说"], "a": [3]},
+  {"c": 7, "t": "single", "q": "世界上第一个社会主义国家是( )", "o": ["法兰西共和国", "苏维埃俄国", "俄罗斯", "中国"], "a": [1]}
+];
+
+/* ======================= 工具 ======================= */
+const LETTERS = ['A','B','C','D'];
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+function chapterOf(n){ return CHAPTERS.find(c => c.n === n); }
+function chapterCount(n){ return QUESTIONS.filter(q => q.c === n).length; }
+function fmtTime(sec){
+  sec = Math.max(0, Math.round(sec));
+  const m = String(Math.floor(sec/60)).padStart(2,'0');
+  const s = String(sec%60).padStart(2,'0');
+  return m + ':' + s;
+}
+function shuffleArray(arr){
+  const a = arr.slice();
+  for(let i = a.length-1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i+1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/* ======================= 状态 ======================= */
+const app = {
+  mode: 'practice',
+  chosen: new Set(CHAPTERS.map(c => c.n)),
+  shuffle: true,
+  pool: [],
+  answers: [],
+  confirmed: [],
+  idx: 0,
+  startedAt: 0,
+  elapsed: 0,
+  timer: null,
+  fullRun: false,
+  finished: false
+};
+
+/* ======================= 开始页 ======================= */
+function renderChips(){
+  const wrap = $('#chapterChips');
+  wrap.innerHTML = CHAPTERS.map(c => `
+    <button type="button" class="chip" aria-pressed="${app.chosen.has(c.n)}" data-n="${c.n}">
+      <span class="num">${String(c.n).padStart(2,'0')}</span>
+      <span class="name">${c.name}</span>
+      <span class="count">${chapterCount(c.n)}</span>
+    </button>
+  `).join('');
+  $$('.chip', wrap).forEach(btn => {
+    btn.addEventListener('click', () => {
+      const n = Number(btn.dataset.n);
+      if(app.chosen.has(n)) app.chosen.delete(n);
+      else app.chosen.add(n);
+      btn.setAttribute('aria-pressed', String(app.chosen.has(n)));
+      updateStartBtn();
+    });
+  });
+}
+
+function selectedCount(){
+  return QUESTIONS.filter(q => app.chosen.has(q.c)).length;
+}
+
+function updateStartBtn(){
+  const n = selectedCount();
+  const btn = $('#startBtn');
+  btn.disabled = n === 0;
+  btn.textContent = n === 0 ? '请先选择板块' : `开始答题 · ${n} 题`;
+  $('#startMeta').textContent = n === 0
+    ? '至少选择一个板块'
+    : `已选 ${app.chosen.size} 个板块 · 共 ${n} 题`;
+}
+
+function loadBest(){
+  try{ return JSON.parse(localStorage.getItem('marx-quiz-best') || '{}'); }
+  catch(e){ return {}; }
+}
+function saveBest(best){
+  try{ localStorage.setItem('marx-quiz-best', JSON.stringify(best)); }catch(e){}
+}
+function renderBest(){
+  const best = loadBest();
+  const parts = [];
+  if(typeof best.practice === 'number') parts.push('练习 ' + best.practice + '%');
+  if(typeof best.exam === 'number') parts.push('考试 ' + best.exam + '%');
+  const el = $('#bestLine');
+  el.textContent = parts.length ? '个人最佳 · ' + parts.join(' · ') : '';
+  el.hidden = parts.length === 0;
+}
+
+/* ======================= 答题流程 ======================= */
+function show(name){
+  ['start','quiz','result'].forEach(k => {
+    $('#screen-' + k).hidden = (k !== name);
+  });
+  window.scrollTo(0, 0);
+}
+
+function prepareQuestion(q){
+  // 每轮打乱选项顺序，避免正确答案位置形成规律
+  const order = shuffleArray(q.o.map((_, i) => i));
+  const o = order.map(i => q.o[i]);
+  const a = q.a.map(idx => order.indexOf(idx)).sort((x,y) => x - y);
+  return { ...q, o, a };
+}
+
+function buildPool(){
+  let pool = QUESTIONS.filter(q => app.chosen.has(q.c));
+  if(app.shuffle) pool = shuffleArray(pool);
+  return pool.map(prepareQuestion);
+}
+
+function startQuiz(mode, poolOverride){
+  app.mode = mode;
+  app.pool = poolOverride || buildPool();
+  if(!app.pool.length) return;
+  app.answers = new Array(app.pool.length).fill(null);
+  app.confirmed = new Array(app.pool.length).fill(false);
+  app.idx = 0;
+  app.startedAt = Date.now();
+  app.elapsed = 0;
+  app.finished = false;
+  app.fullRun = !poolOverride && app.pool.length === QUESTIONS.length;
+
+  $('#modeBadge').textContent = mode === 'practice' ? '练习模式' : '考试模式';
+  $('#submitBtn').hidden = mode !== 'exam';
+  $('#liveScore').hidden = mode !== 'practice';
+  $('#timer').textContent = '00:00';
+
+  if(app.timer) clearInterval(app.timer);
+  app.timer = setInterval(tick, 500);
+
+  show('quiz');
+  renderQuestion(true);
+  updateLive();
+  tick();
+}
+
+function tick(){
+  if(!app.startedAt) return;
+  app.elapsed = (Date.now() - app.startedAt) / 1000;
+  const t = $('#timer');
+  if(t) t.textContent = fmtTime(app.elapsed);
+}
+
+function isCorrect(q, ans){
+  if(!ans || !ans.length) return false;
+  if(ans.length !== q.a.length) return false;
+  return ans.every(x => q.a.includes(x));
+}
+function answerOf(i){
+  if(app.mode === 'practice' && !app.confirmed[i]) return null;
+  return app.answers[i];
+}
+function ansText(arr){
+  return arr.slice().sort((x,y) => x - y).map(i => LETTERS[i]).join('、');
+}
+function ansList(q, arr){
+  return arr.slice().sort((x,y) => x - y).map(i => `${LETTERS[i]}. ${q.o[i]}`).join('；');
+}
+
+function renderQuestion(animate){
+  const q = app.pool[app.idx];
+  const picked = app.answers[app.idx];
+  const isMulti = q.t === 'multi';
+  const practice = app.mode === 'practice';
+  const revealed = practice && app.confirmed[app.idx];
+  const card = $('#qcard');
+
+  const optsHTML = q.o.map((text, i) => {
+    let cls = 'option' + (isMulti ? ' multi' : '');
+    let mark = '';
+    const sel = !!(picked && picked.includes(i));
+    if(revealed){
+      if(q.a.includes(i)){ cls += ' correct'; mark = '<span class="mark">✓</span>'; }
+      else if(sel){ cls += ' wrong'; mark = '<span class="mark">✕</span>'; }
+      else { cls += ' dim'; }
+    } else if(sel){
+      cls += ' selected';
+    }
+    return `<button type="button" class="${cls}" data-i="${i}" ${revealed ? 'disabled' : ''}>
+      <span class="badge">${LETTERS[i]}</span>
+      <span class="opt-text">${text}</span>
+      ${mark}
+    </button>`;
+  }).join('');
+
+  let feedback = '';
+  if(revealed){
+    const good = isCorrect(q, picked);
+    const ansTxt = ansList(q, q.a);
+    feedback = `<div class="feedback ${good ? 'good' : 'bad'}" role="status">
+      <div class="feedback-title">${good ? '✓ 回答正确' : '✕ 回答错误'}
+        <span class="ref">正确答案 ${ansText(q.a)}</span>
+      </div>
+      <p>正确答案：${ansTxt}。${q.note ? ' ' + q.note : ''}</p>
+    </div>`;
+  }
+
+  const multiBar = (isMulti && practice && !revealed)
+    ? `<div class="multi-bar">
+        <span class="multi-hint">多选题：可多选，选好后点「确认答案」</span>
+        <button type="button" class="btn btn-primary" id="confirmBtn" ${(!picked || !picked.length) ? 'disabled' : ''}>确认答案</button>
+      </div>`
+    : '';
+
+  card.className = 'qcard' + (animate ? ' enter' : '');
+  card.innerHTML = `
+    <div class="q-tags">
+      <span class="sec-tag">${isMulti ? '多选' : '单选'}</span>
+      <span class="ch-tag">${chapterOf(q.c).name}</span>
+    </div>
+    <h2 class="qtext">${q.q}</h2>
+    <div class="options">${optsHTML}</div>
+    ${multiBar}
+    ${feedback}
+  `;
+
+  $$('.option', card).forEach(btn => {
+    btn.addEventListener('click', () => choose(Number(btn.dataset.i)));
+  });
+  const cb = $('#confirmBtn', card);
+  if(cb) cb.addEventListener('click', confirmMulti);
+
+  $('#counter').innerHTML = `<b>${String(app.idx + 1).padStart(2,'0')}</b> / ${app.pool.length}`;
+  $('#progressFill').style.width = (((app.idx + 1) / app.pool.length) * 100).toFixed(1) + '%';
+
+  $('#prevBtn').disabled = app.idx === 0;
+  const last = app.idx === app.pool.length - 1;
+  $('#nextBtn').textContent = last
+    ? (app.mode === 'exam' ? '交卷' : '查看结果')
+    : '下一题';
+  $('#navHint').textContent = practice
+    ? (revealed ? '已判分 · ← → 可回看' : (isMulti ? '多选题：选好后按 Enter 或点「确认答案」' : '选择后立即判分'))
+    : '可随时改选，交卷后统一评分';
+}
+
+function choose(i){
+  if(app.finished) return;
+  const q = app.pool[app.idx];
+  const practice = app.mode === 'practice';
+  if(practice && app.confirmed[app.idx]) return;
+
+  if(q.t === 'multi'){
+    let cur = (app.answers[app.idx] || []).slice();
+    if(cur.includes(i)) cur = cur.filter(x => x !== i);
+    else cur.push(i);
+    cur.sort((a,b) => a - b);
+    app.answers[app.idx] = cur.length ? cur : null;
+    renderQuestion(false);
+    updateLive();
+  } else {
+    app.answers[app.idx] = [i];
+    if(practice) app.confirmed[app.idx] = true;
+    renderQuestion(false);
+    updateLive();
+    if(practice){
+      const fb = $('.feedback');
+      if(fb && window.innerWidth < 760) fb.scrollIntoView({ behavior:'smooth', block:'nearest' });
+    }
+  }
+}
+
+function confirmMulti(){
+  if(app.mode !== 'practice') return;
+  const ans = app.answers[app.idx];
+  if(!ans || !ans.length) return;
+  app.confirmed[app.idx] = true;
+  renderQuestion(false);
+  updateLive();
+}
+
+function updateLive(){
+  const el = $('#liveScore');
+  if(app.mode !== 'practice'){ el.hidden = true; return; }
+  let ok = 0, done = 0;
+  app.pool.forEach((q, i) => {
+    const a = answerOf(i);
+    if(a !== null){ done++; if(isCorrect(q, a)) ok++; }
+  });
+  el.hidden = false;
+  el.innerHTML = `<span class="ok">✓ ${ok}</span><span class="no">✕ ${done - ok}</span>`;
+}
+
+function nextQuestion(){
+  if(app.idx < app.pool.length - 1){
+    app.idx++;
+    renderQuestion(true);
+  } else {
+    finish();
+  }
+}
+
+function prevQuestion(){
+  if(app.idx > 0){
+    app.idx--;
+    renderQuestion(true);
+  }
+}
+
+function finish(){
+  if(app.finished) return;
+  app.finished = true;
+  if(app.timer){ clearInterval(app.timer); app.timer = null; }
+  tick();
+  const st = computeStats();
+  if(app.fullRun){
+    const best = loadBest();
+    if(typeof best[app.mode] !== 'number' || st.pct > best[app.mode]){
+      best[app.mode] = st.pct;
+      saveBest(best);
+    }
+  }
+  renderResult();
+  show('result');
+}
+
+function computeStats(){
+  let correct = 0, wrong = 0, blank = 0;
+  app.pool.forEach((q, i) => {
+    const a = answerOf(i);
+    if(a === null) blank++;
+    else if(isCorrect(q, a)) correct++;
+    else wrong++;
+  });
+  const total = app.pool.length;
+  return { correct, wrong, blank, total, pct: Math.round(correct / total * 100) };
+}
+
+/* ======================= 结果页 ======================= */
+function gradeOf(pct){
+  if(pct >= 90) return { t:'优秀 · 可以上场了', d:'马原核心考点都拿下了，保持手感。', c:'#0f7a55' };
+  if(pct >= 75) return { t:'良好 · 再补几道错题', d:'整体掌握不错，把下面的错题回顾过一遍就能更稳。', c:'#0a7bbd' };
+  if(pct >= 60) return { t:'及格 · 易错点还要过一遍', d:'基础概念已具备，重点复习错题对应的板块。', c:'#b7791f' };
+  return { t:'继续巩固 · 建议回看教材', d:'先从错题定位到对应板块，把概念再顺一遍。', c:'#bf3b2f' };
+}
+
+function renderResult(){
+  const st = computeStats();
+  const g = gradeOf(st.pct);
+  const modeName = app.mode === 'practice' ? '练习模式' : '考试模式';
+
+  const chRows = CHAPTERS.map(c => {
+    const items = app.pool.map((q, i) => ({ q, i })).filter(o => o.q.c === c.n);
+    if(!items.length) return '';
+    const total = items.length;
+    const ok = items.filter(o => isCorrect(o.q, answerOf(o.i))).length;
+    const pct = Math.round(ok / total * 100);
+    const cls = pct >= 80 ? 'high' : pct >= 60 ? 'mid' : 'low';
+    return `<div class="brow">
+      <span class="bname"><i class="bdot ${cls}"></i>${c.name}</span>
+      <span class="btrack"><i class="bfill ${cls}" style="width:${pct}%"></i></span>
+      <span class="bnum">${ok} / ${total}</span>
+    </div>`;
+  }).join('');
+
+  const wrongItems = app.pool.map((q, i) => ({ q, i })).filter(o => !isCorrect(o.q, answerOf(o.i)));
+
+  const reviewHTML = wrongItems.length ? wrongItems.map(o => {
+    const a = answerOf(o.i);
+    const blank = a === null;
+    return `<article class="rcard">
+      <div class="rcard-head">
+        <span class="tag ${blank ? 'tag-blank' : 'tag-wrong'}">${blank ? '未作答' : '答错'}</span>
+        <span class="sec-tag">${o.q.t === 'multi' ? '多选' : '单选'}</span>
+        <span class="ch-tag">${chapterOf(o.q.c).name}</span>
+      </div>
+      <p class="q">${o.q.q}</p>
+      <div class="answer-row">
+        <div class="line"><span class="lbl">你的选择</span><span class="${blank ? 'none' : 'bad-ans'}">${blank ? '—' : ansList(o.q, a)}</span></div>
+        <div class="line"><span class="lbl">正确答案</span><span class="good-ans">${ansList(o.q, o.q.a)}</span></div>
+      </div>
+      ${o.q.note ? `<p class="exp">${o.q.note}</p>` : ''}
+    </article>`;
+  }).join('') : `<div class="perfect"><strong>全部答对</strong><span>这套题没有需要回顾的错题。</span></div>`;
+
+  $('#result').innerHTML = `
+    <section class="result-hero">
+      <div class="ring" id="ring" style="--ring:${g.c}">
+        <div class="ring-inner">
+          <strong id="scoreNum">0</strong>
+          <span>得分 / 100</span>
+        </div>
+      </div>
+      <div class="score-copy">
+        <p class="eyebrow">本次成绩 · ${modeName} · ${st.total} 题</p>
+        <h1>${g.t}</h1>
+        <p class="lead">${g.d}</p>
+        <div class="score-chips">
+          <span class="sc ok"><b>${st.correct}</b>正确</span>
+          <span class="sc no"><b>${st.wrong}</b>错误</span>
+          <span class="sc blank"><b>${st.blank}</b>未作答</span>
+          <span class="sc"><b>${fmtTime(app.elapsed)}</b>用时</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>板块表现</h2>
+        <span class="muted-small">正确 / 总题数</span>
+      </div>
+      <div class="breakdown">${chRows}</div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>错题回顾</h2>
+        <span class="muted-small">${wrongItems.length} 题</span>
+      </div>
+      <div class="review">${reviewHTML}</div>
+    </div>
+
+    <div class="result-actions">
+      ${wrongItems.length ? `<button type="button" class="btn btn-primary" id="retryWrong">重做错题 · ${wrongItems.length} 题</button>` : ''}
+      <button type="button" class="btn btn-ghost" id="restart">整套重做</button>
+      <button type="button" class="btn btn-ghost" id="home">返回首页</button>
+    </div>
+    ${app.fullRun ? '<p class="result-note">全题库作答，本次成绩已计入个人最佳。</p>' : ''}
+  `;
+
+  // 分数环动画
+  const ring = $('#ring');
+  const scoreNum = $('#scoreNum');
+  const target = st.pct;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const setRing = v => {
+    ring.style.setProperty('--pct', v.toFixed(2));
+    scoreNum.textContent = Math.round(v);
+  };
+  if(reduce){
+    setRing(target);
+  } else {
+    const start = performance.now();
+    const dur = 750;
+    const step = t => {
+      const p = Math.min(1, (t - start) / dur);
+      const e = 1 - Math.pow(1 - p, 3);
+      setRing(target * e);
+      if(p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  // 按钮
+  const retry = $('#retryWrong');
+  if(retry){
+    retry.addEventListener('click', () => {
+      const wrongQs = wrongItems.map(o => o.q);
+      if(wrongQs.length) startQuiz(app.mode, wrongQs);
+    });
+  }
+  $('#restart').addEventListener('click', () => startQuiz(app.mode));
+  $('#home').addEventListener('click', goHome);
+}
+
+function goHome(){
+  if(app.timer){ clearInterval(app.timer); app.timer = null; }
+  app.startedAt = 0;
+  app.elapsed = 0;
+  show('start');
+  renderBest();
+  updateStartBtn();
+}
+
+/* ======================= 事件绑定 ======================= */
+function bindEvents(){
+  // 模式选择
+  $('#modes').addEventListener('click', e => {
+    const card = e.target.closest('.mode-card');
+    if(!card) return;
+    app.mode = card.dataset.mode;
+    $$('.mode-card').forEach(c => c.classList.toggle('is-active', c === card));
+  });
+
+  $('#shuffleToggle').addEventListener('change', e => {
+    app.shuffle = e.target.checked;
+  });
+
+  $('#selectAll').addEventListener('click', () => {
+    CHAPTERS.forEach(c => app.chosen.add(c.n));
+    $$('.chip').forEach(b => b.setAttribute('aria-pressed','true'));
+    updateStartBtn();
+  });
+
+  $('#clearAll').addEventListener('click', () => {
+    app.chosen.clear();
+    $$('.chip').forEach(b => b.setAttribute('aria-pressed','false'));
+    updateStartBtn();
+  });
+
+  $('#startBtn').addEventListener('click', () => startQuiz(app.mode));
+
+  $('#prevBtn').addEventListener('click', prevQuestion);
+  $('#nextBtn').addEventListener('click', nextQuestion);
+  $('#submitBtn').addEventListener('click', finish);
+
+  $('#quitBtn').addEventListener('click', () => {
+    if(confirm('退出后本次作答不会保留，确定退出吗？')) goHome();
+  });
+
+  // 键盘
+  document.addEventListener('keydown', e => {
+    if($('#screen-quiz').hidden) return;
+    const k = e.key;
+    const q = app.pool[app.idx];
+    if(/^[1-4]$/.test(k)){ e.preventDefault(); choose(Number(k) - 1); return; }
+    if(/^[a-dA-D]$/.test(k)){ e.preventDefault(); choose(k.toLowerCase().charCodeAt(0) - 97); return; }
+    const onButton = document.activeElement && document.activeElement.tagName === 'BUTTON';
+    if(k === 'Enter' && !onButton){
+      e.preventDefault();
+      if(app.mode === 'practice' && q.t === 'multi' && !app.confirmed[app.idx]
+         && app.answers[app.idx] && app.answers[app.idx].length){
+        confirmMulti();
+        return;
+      }
+      nextQuestion();
+      return;
+    }
+    if(k === 'ArrowRight'){ e.preventDefault(); nextQuestion(); }
+    if(k === 'ArrowLeft'){ e.preventDefault(); prevQuestion(); }
+  });
+}
+
+/* ======================= 启动 ======================= */
+function init(){
+  $('#statQ').textContent = QUESTIONS.length;
+  const nSingle = QUESTIONS.filter(q => q.t === 'single').length;
+  const nMulti = QUESTIONS.filter(q => q.t === 'multi').length;
+  $('#topMeta').textContent = `题库 ${QUESTIONS.length} 题 · 单选 ${nSingle} · 多选 ${nMulti}`;
+  renderChips();
+  bindEvents();
+  updateStartBtn();
+  renderBest();
+  $('#shuffleToggle').checked = app.shuffle;
+}
+init();
+</script>
+</body>
+</html>
