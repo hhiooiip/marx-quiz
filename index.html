@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>马克思主义基本原理 · 选择题练习</title>
+<title>马克思主义基本原理 · 选择题与大题背诵</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%231558d6'/%3E%3Ccircle cx='20' cy='20' r='9' fill='none' stroke='white' stroke-width='2'/%3E%3Cpath d='M20 7v26M7 20h26' stroke='white' stroke-width='1' opacity='.45'/%3E%3Ccircle cx='20' cy='20' r='2' fill='white'/%3E%3C/svg%3E">
 <style>
   :root{
@@ -250,6 +250,61 @@
   .option.multi .badge{border-radius:7px}
   .multi-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);flex-wrap:wrap}
   .multi-hint{font-size:12px;color:var(--muted)}
+
+  /* ---------- 题库切换 tabs ---------- */
+  .lib-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:#e6eef7;margin:0 0 22px;flex-wrap:wrap}
+  .lib-tab{border:0;background:transparent;font-family:inherit;font-size:13px;font-weight:650;color:var(--ink-2);padding:8px 14px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:background .15s,color .15s,box-shadow .15s}
+  .lib-tab:hover{color:var(--blue)}
+  .lib-tab.is-active{background:#fff;color:var(--blue);box-shadow:0 2px 8px rgba(15,35,56,.12)}
+  .lib-tab .tnum{font-family:var(--mono);font-size:10px;padding:1px 6px;border-radius:6px;background:#d7e4f2;color:var(--ink-2)}
+  .lib-tab.is-active .tnum{background:#e2ecff;color:var(--blue)}
+
+  /* ---------- 大题首页 / 速记表 ---------- */
+  .essay-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .essay-actions .switch{margin-left:auto}
+  .essay-progress-line{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap;font-size:12px;color:var(--ink-2);font-family:var(--mono)}
+  .essay-progress-track{flex:1;min-width:120px;height:8px;border-radius:999px;background:#eaf1f7;overflow:hidden}
+  .essay-progress-fill{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#1558d6,#0a9c9c);transition:width .4s}
+  .cheat-list{display:flex;flex-direction:column;gap:8px}
+  .cheat-row{border:1px solid var(--line);border-radius:13px;background:#fdfeff;overflow:hidden}
+  .cheat-row[open]{border-color:#c9dcf3;background:#fff}
+  .cheat-row summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;align-items:flex-start;gap:10px}
+  .cheat-row summary::-webkit-details-marker{display:none}
+  .cheat-no{font-family:var(--mono);font-size:11px;font-weight:700;color:#fff;background:#0f2a43;border-radius:7px;padding:2px 6px;flex:none;margin-top:2px}
+  .cheat-main{flex:1;min-width:0;display:block}
+  .cheat-title{display:block;font-size:13.5px;font-weight:650;color:var(--ink);line-height:1.5}
+  .cheat-kw{display:block;font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cheat-state{font-family:var(--mono);font-size:10px;padding:3px 7px;border-radius:6px;flex:none;white-space:nowrap}
+  .state-new{background:#eef3f8;color:var(--muted)}
+  .state-mid{background:#fdf6e7;color:#96620f}
+  .state-low{background:#fdeceb;color:#a9342a}
+  .state-high{background:#e8f7ef;color:var(--green)}
+  .cheat-body{padding:2px 14px 14px 14px}
+  .block-h{font-size:10.5px;letter-spacing:.1em;color:var(--muted);font-family:var(--mono);margin:12px 0 5px}
+  .kw-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .kwc{font-size:12px;line-height:1.45;padding:4px 9px;border-radius:999px;background:#eef4ff;color:#164a9e;border:1px solid #d5e3fb}
+  .ans-list{margin:4px 0 0;padding-left:20px;font-size:12.5px;line-height:1.8;color:var(--ink-2)}
+  .ans-list li{margin-bottom:6px}
+  .essay-variants{font-size:12.5px;color:var(--ink-2);line-height:1.7;margin:0 0 14px}
+  .essay-hint{font-size:12px;color:var(--muted);font-family:var(--mono);margin:0 0 16px}
+  .essay-front-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .rate-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+  .rate-btn{display:flex;align-items:center;justify-content:center;gap:6px;font-family:inherit;font-size:13.5px;font-weight:650;padding:12px 10px;border-radius:12px;border:1.5px solid;cursor:pointer;transition:transform .12s,box-shadow .12s}
+  .rate-btn:hover{transform:translateY(-1px)}
+  .rate-btn kbd{font-family:var(--mono);font-size:10px;opacity:.55;border:1px solid currentColor;border-radius:4px;padding:0 4px}
+  .rate-0{background:#fdf5f4;border-color:#f0cfcb;color:#a9342a}
+  .rate-1{background:#fdf8ec;border-color:#f0e0bd;color:#96620f}
+  .rate-2{background:#f2fbf7;border-color:#c7e8d9;color:var(--green)}
+  .tpl-table{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.75;color:var(--ink-2)}
+  .tpl-table td{border-top:1px dashed var(--line);padding:10px 4px;vertical-align:top}
+  .tpl-table tr:first-child td{border-top:0}
+  .tpl-table td:first-child{white-space:nowrap;font-weight:650;color:var(--ink);padding-right:16px}
+  @media (max-width:700px){
+    .rate-bar{grid-template-columns:1fr}
+    .rate-btn{padding:11px}
+    .tpl-table td:first-child{white-space:normal}
+    .essay-actions .switch{margin-left:0}
+  }
 </style>
 </head>
 <body>
@@ -265,7 +320,7 @@
         </svg>
       </div>
       <div class="brand-text">
-        <strong>马克思主义基本原理 · 选择题练习</strong>
+        <strong>马克思主义基本原理 · 选择题 &amp; 大题背诵</strong>
         <span>Marxism Basic Principles Quiz</span>
       </div>
     </div>
@@ -274,6 +329,11 @@
 
   <!-- ================= 开始页 ================= -->
   <section class="screen" id="screen-start">
+    <nav class="lib-tabs" id="libTabs" aria-label="题库切换">
+      <button type="button" class="lib-tab is-active" data-tab="choice">选择题 <span class="tnum">140</span></button>
+      <button type="button" class="lib-tab" data-tab="essay">大题背诵 <span class="tnum">15</span></button>
+    </nav>
+    <div id="homeChoice">
     <div class="hero">
       <p class="eyebrow">马克思主义基本原理 · 期末复习</p>
       <h1>把马原 140 题，<br>练成 <em>考场手感</em></h1>
@@ -327,6 +387,62 @@
 
     <p class="kbd-hint">键盘操作：1–4 或 A–D 选择 · 多选 Enter 确认 · ← → 切换题目 · Enter 下一题</p>
     <p class="foot">题库来自学习通《马克思主义基本原理》练习题，仅供期末复习使用</p>
+    </div>
+
+    <div id="homeEssay" hidden>
+      <div class="hero">
+        <p class="eyebrow">马克思主义基本原理 · 期末主观题</p>
+        <h1>把 15 道大题，<br>背成 <em>关键词骨架</em></h1>
+        <p class="lead">按老师 PDF 的 15 个考点整理：先背「必背关键词」，再用分点答案串起来。闪卡默认藏答案，先自己回忆再翻面；三档自评自动安排下次复习，越不会的题出现得越快。</p>
+        <div class="stats">
+          <span class="stat"><b>15</b><span>道大题</span></span>
+          <span class="stat"><b>5</b><span>个章节组</span></span>
+          <span class="stat"><b>关键词</b><span>先词后句</span></span>
+          <span class="stat"><b>三档自评</b><span>间隔复习</span></span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>背诵方式</h2>
+          <span class="meta">先自己回忆 · 再翻面核对 · 三档自评</span>
+        </div>
+        <div class="essay-actions">
+          <button type="button" class="btn btn-primary" id="essayStartBtn">▶ 开始闪卡背诵</button>
+          <button type="button" class="btn btn-ghost" id="essayAllBtn">全部 15 题</button>
+          <button type="button" class="btn btn-ghost" id="essayWeakBtn">只练未掌握</button>
+          <label class="switch">
+            <input type="checkbox" id="essayShuffleToggle" checked>
+            <span class="track" aria-hidden="true"></span>
+            乱序出卡
+          </label>
+        </div>
+        <div class="essay-progress-line">
+          <span id="essayProgressText">已掌握 0 / 15 · 今日待复习 15 题</span>
+          <span class="essay-progress-track"><i class="essay-progress-fill" id="essayMasteryFill" style="width:0%"></i></span>
+          <button type="button" class="linkbtn" id="essayClearProg">清空背诵进度</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>15 考点速记表</h2>
+          <span class="meta">点开看关键词、参考答案与结合材料方向</span>
+        </div>
+        <div class="cheat-list" id="essayCheatList"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>答题模板与分值提醒</h2>
+          <span class="meta">写满不空 · 分点标号</span>
+        </div>
+        <table class="tpl-table"><tbody id="essayTplTable"></tbody></table>
+      </div>
+
+      <p class="kbd-hint">闪卡键盘：空格 / Enter 显示答案 · 1 不会 · 2 模糊 · 3 会了 · ← → 翻题</p>
+      <p class="foot">内容依据教材原文与老师 PDF 要求整理，仅供期末复习使用</p>
+    </div>
   </section>
 
   <!-- ================= 答题页 ================= -->
@@ -350,6 +466,31 @@
       <span class="navhint" id="navHint"></span>
       <button type="button" class="btn btn-primary" id="nextBtn">下一题</button>
     </div>
+  </section>
+
+  <!-- ================= 大题闪卡页 ================= -->
+  <section class="screen" id="screen-essay" hidden>
+    <div class="quiz-top">
+      <div class="quiz-left">
+        <span class="mode-badge" id="essayBadge">大题闪卡</span>
+        <span class="counter" id="essayCounter"></span>
+      </div>
+      <div class="quiz-tools">
+        <span class="timer" id="essayDeckInfo">15 考点</span>
+        <button type="button" class="linkbtn" id="essayQuitBtn">退出</button>
+      </div>
+    </div>
+    <div class="progress" role="progressbar" aria-label="背诵进度"><div id="essayProgressFill"></div></div>
+    <article class="qcard" id="ecard"></article>
+    <div class="qnav">
+      <button type="button" class="btn btn-ghost" id="essayPrevBtn">上一题</button>
+      <span class="navhint" id="essayNavHint"></span>
+      <button type="button" class="btn btn-primary" id="essayNextBtn">下一题</button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-essay-done" hidden>
+    <div id="essayDone"></div>
   </section>
 
   <!-- ================= 结果页 ================= -->
@@ -606,7 +747,7 @@ function renderBest(){
 
 /* ======================= 答题流程 ======================= */
 function show(name){
-  ['start','quiz','result'].forEach(k => {
+  ['start','quiz','result','essay','essay-done'].forEach(k => {
     $('#screen-' + k).hidden = (k !== name);
   });
   window.scrollTo(0, 0);
@@ -1038,6 +1179,318 @@ function bindEvents(){
   });
 }
 
+/* ======================= 大题背诵 · 数据 ======================= */
+const ESSAY_GROUPS = [{"n": 1, "name": "导论 + 第一章 · 总论与唯物辩证法"}, {"n": 2, "name": "第二章 · 认识论"}, {"n": 3, "name": "第三章 · 唯物史观"}, {"n": 4, "name": "第四章 · 政治经济学"}, {"n": 5, "name": "第五章 · 垄断资本主义"}];
+const ESSAYS = [
+  {"id": 1, "no": 1, "title": "马克思主义的当代价值", "group": 1, "q": "如何理解马克思主义的当代价值？", "variants": ["为什么说马克思主义在当今世界不但没有过时，而且日益焕发出旺盛的生命力？", "结合当代实际，谈谈马克思主义的当代价值。"], "kw": ["科学真理、没有过时", "认识工具（宏大视野、锐利目光、长远眼光和战略定力）", "行动指南（精神旗帜、精神动力、看家本领）", "科学真理（大时代、人类未来指引）"], "ans": ["总起：马克思主义自诞生以来，深刻改变了世界，也深刻改变了中国，极大推进了人类文明进程。从《共产党宣言》发表到今天，马克思主义基本原理依然是科学真理；马克思主义在当今世界不但没有过时，而且日益焕发出旺盛的生命力。", "① 观察当代世界变化的认识工具：给予我们观察当代世界的宏大视野（立足中国、放眼世界）；透视时代风云的锐利目光（透过现象看本质，善于运用矛盾分析方法、利益分析方法）；展望未来世界的长远眼光和战略定力。", "② 指引当代中国发展的行动指南：马克思主义是指引当代中国发展的精神旗帜，是推动当代中国发展的精神动力，是引领当代中国实践的行动指南（我们的“看家本领”）。", "③ 引领人类社会进步的科学真理：世界仍然处于马克思主义所指明的从资本主义走向社会主义的大时代；人类的未来仍然需要马克思主义的指引。", "结：我们要用马克思主义观察时代、把握时代、引领时代，把中国特色社会主义和人类进步事业不断推向前进。"], "exp": "可结合“两个结合”（同中国具体实际相结合、同中华优秀传统文化相结合）、中国式现代化、新时代伟大成就，说明“中国共产党为什么能，中国特色社会主义为什么好，归根到底是马克思主义行，是中国化时代化的马克思主义行”。"},
+  {"id": 2, "no": 2, "title": "事物的普遍联系与系统思维能力", "group": 1, "q": "简述事物普遍联系的特点，并结合系统思维能力说明如何科学把握事物的联系。", "variants": ["如何理解联系的客观性、普遍性、多样性和条件性？", "什么是系统思维能力？如何提高系统思维能力？"], "kw": ["联系=相互影响、相互制约、相互作用", "客观性（固有、不以人的意志为转移、唯物论）", "普遍性三层（内部结构性、不能孤立、统一整体）", "多样性（直接/间接、内部/外部、本质/非本质、必然/偶然）", "条件性（支持制约、可以改变、尊重规律、反对无条件论和唯条件论）", "系统四特征（整体性、结构性、层次性、开放性）", "系统思维能力=全局长远、全面系统分析处理问题"], "ans": ["联系是指事物内部各要素之间和事物之间相互影响、相互制约、相互作用的关系。", "① 客观性：事物的联系是事物本身所固有的，不以人的意志为转移的；要求我们从客观事物本身固有的联系出发去认识事物，在联系的观点上坚持唯物论。", "② 普遍性（三层含义）：其一，任何事物内部的不同部分和要素之间都是相互联系的（具有内在结构性）；其二，任何事物都不能孤立存在，都同其他事物处于一定的联系之中；其三，整个世界是相互联系的统一整体。", "③ 多样性：事物联系的主要方式有直接联系与间接联系、内部联系与外部联系、本质联系与非本质联系、必然联系与偶然联系等。", "④ 条件性：条件是对事物存在和发展发生作用的诸要素的总和。其一，条件对事物发展和人的活动具有支持或制约作用；其二，条件是可以改变的，可以化不利条件为有利条件；其三，改变和创造条件不是任意的，必须尊重事物发展的客观规律，否则就是揠苗助长。要反对唯心主义的无条件论和唯条件论。", "系统与系统思维能力：系统是由相互联系、相互作用的若干要素组成的具有稳定结构和特定功能的有机整体，具有整体性、结构性、层次性和开放性四个基本特征。系统思维能力就是从全局和长远出发，从事物相互联系的各个方面及其结构和功能进行系统思考的能力，就是全面系统地分析和处理问题的能力。", "如何提高：坚持系统观念，用系统思维的方法分析和处理问题；善于通过历史看现实、透过现象看本质，把握好全局与局部、当前与长远、宏观与微观、主要矛盾与次要矛盾、特殊与一般的关系；加强前瞻性思考、全局性谋划、战略性布局和整体性推进。"], "exp": "可结合“系统观念是具有基础性的思想和工作方法”，联系统筹推进“五位一体”总体布局、“四个全面”战略布局、新发展理念、构建新发展格局等实例。"},
+  {"id": 3, "no": 3, "title": "矛盾的普遍性和特殊性及其相互关系", "group": 1, "q": "什么是矛盾的普遍性和特殊性？两者是什么关系？", "variants": ["矛盾的普遍性和特殊性辩证关系原理及其意义。", "如何理解矛盾的共性和个性、绝对和相对的关系？"], "kw": ["普遍性=无处不在、无时不在", "特殊性=具体事物/不同阶段各有特点、决定事物性质、具体分析", "辩证统一=共性寓于个性之中、无离开个性的共性也无离开共性的个性", "矛盾问题的精髓", "认识个别→一般→个别", "两个结合"], "ans": ["① 普遍性：矛盾存在于一切事物中，存在于一切事物发展过程的始终，旧的矛盾解决了，又产生新的矛盾，事物始终在矛盾中运动。“矛盾无处不在，矛盾无时不在”就是对矛盾普遍性的形象表述。", "② 特殊性：各个具体事物的矛盾、每一个矛盾的各个方面在发展的不同阶段上各有其特点。矛盾的特殊性决定了事物的不同性质；只有具体分析矛盾的特殊性，才能认清事物的本质和发展规律，并采取正确的方法和措施去解决矛盾。", "③ 辩证统一关系：矛盾的普遍性和特殊性是辩证统一的关系。普遍性即共性，特殊性即个性；共性是无条件的、绝对的，个性是有条件的、相对的。任何现实存在的事物的矛盾都是共性和个性的有机统一，共性寓于个性之中，没有离开个性的共性，也没有离开共性的个性。", "④ 意义：矛盾的共性和个性、绝对和相对的道理，是关于事物矛盾问题的精髓，是正确理解矛盾学说的关键；人的认识的一般规律就是由认识个别上升到认识一般，再由认识一般到认识个别的辩证发展过程。矛盾的普遍性和特殊性辩证关系原理是马克思主义基本原理同各国实际相结合的哲学基础。"], "exp": "可结合“两点论”和“重点论”的统一（主要矛盾/次要矛盾、矛盾的主要方面/次要方面），以及“两个结合”、马克思主义中国化时代化。"},
+  {"id": 4, "no": 4, "title": "量变质变与适度原则", "group": 1, "q": "什么是量变、质变和度？如何把握量变质变规律和适度原则？", "variants": ["试述量变和质变的辩证关系及其方法论意义。", "为什么说度是保持事物质的稳定性的数量界限？"], "kw": ["质（内在规定性）、量（规模程度速度）、度（保持质的数量界限、关节点/临界点、适度原则）", "量变（数量增减+排列次序变动、渐进连续性）", "质变（根本变化、飞跃、连续性中断）", "辩证关系三条（必要准备/必然结果/相互渗透）", "渐进性与飞跃性统一", "做好日常工作+抓住机遇"], "ans": ["基本概念：质是一事物区别于其他事物的内在规定性；量是事物的规模、程度、速度等可以用数量关系表示的规定性。度是保持事物质的稳定性的数量界限，即事物的限度、幅度和范围，度的两端叫关节点或临界点，超出度的范围，此物就转化为他物；度启示我们认识和处理问题要掌握适度原则。", "量变：事物数量的增减和组成要素排列次序的变动，是保持事物的质的相对稳定性的不显著变化，体现了事物发展渐进过程的连续性。", "质变：事物性质的根本变化，是事物由一种质态向另一种质态的飞跃，体现了事物发展渐进过程和连续性的中断。", "辩证关系：第一，量变是质变的必要准备（没有量变的积累，质变就不会发生）；第二，质变是量变的必然结果，并为新的量变开辟道路（量变达到一定程度必然引起质变）；第三，量变和质变是相互渗透的（总的量变过程中有阶段性和局部性的部分质变，质变过程中也有旧质在量上的收缩和新质在量上的扩张）。量变质变规律体现了事物发展的渐进性和飞跃性的统一。", "方法论意义：一方面，当事物的发展处在量变阶段时，要踏踏实实做好日常工作，为未来重大改变作准备；另一方面，当质变来临的时候，要果断地、不失时机地抓住机遇，促成质变，使工作迈上新台阶。"], "exp": "可结合学习积累、个人成长、改革发展“久久为功”与“抓住机遇”等例子展开。"},
+  {"id": 5, "no": 5, "title": "实践对认识的决定作用", "group": 2, "q": "为什么说实践对认识具有决定作用？", "variants": ["实践对认识的决定作用表现在哪些方面？"], "kw": ["来源（直接经验/间接经验、源头活水）", "动力（实践需要、手段条件、锻炼提高认识能力）", "目的（为实践服务、指导实践）", "检验认识真理性的唯一标准"], "ans": ["实践对认识的决定作用表现在以下四个方面：", "第一，实践是认识的来源。认识的内容是在实践活动的基础上产生和发展的；人们只有通过实践实际地改造和变革对象，才能准确把握对象的属性、本质和规律，形成正确的认识。一切真知都是从直接经验发源的；一个人的知识不外直接经验和间接经验两部分，就知识的本源来说，任何知识都不能离开直接经验。从根本上说，实践是认识的源头活水。", "第二，实践是认识发展的动力。实践的需要推动认识的产生和发展，推动人类的科学发现和技术发明，推动人类的思想进步和理论创新；实践为认识的发展提供了手段和条件（经验资料、实验仪器和工具等）；实践改造了人的主观世界，锻炼和提高了人的认识能力。", "第三，实践是认识的目的。人们通过实践获得认识，不是“猎奇”或“雅兴”，不是为认识而认识，其最终目的是为实践服务，指导实践，以满足人们生活和生产的需要。", "第四，实践是检验认识真理性的唯一标准。判定认识或理论之是否真理，不是依主观上觉得如何而定，而是依客观上社会实践的结果如何而定；认识是否具有真理性，既不能从认识本身得到证实，也不能从认识对象中得到回答，只有在实践中才能得到验证。"], "exp": "材料题若给具体案例：先用一句话点出“实践是认识的基础”，再把材料对应到来源/动力/目的/检验标准四点中的某几点。"},
+  {"id": 6, "no": 6, "title": "认识世界和改造世界及其辩证关系", "group": 2, "q": "什么是认识世界和改造世界？两者是什么关系？", "variants": ["为什么要把认识世界和改造世界结合起来？", "如何理解认识世界和改造世界的辩证统一？"], "kw": ["认识世界=能动反映客体、获得本质发展规律的科学知识、探索掌握真理", "改造世界=按有利于生存和发展的需要、改变现存形式、创造理想世界和生活方式", "辩证统一=相互依赖相互制约（认识是有效改造的前提", "在改造实践中深化拓展认识）", "理论与实践必须结合", "主观客观矛盾=基本矛盾/根本动力", "统一基础=实践"], "ans": ["① 认识世界：就是主体能动地反映客体，获得关于事物的本质和发展规律的科学知识，探索和掌握真理。", "② 改造世界：就是人类按照有利于自己生存和发展的需要，改变事物的现存形式，创造自己的理想世界和生活方式。", "③ 辩证关系：认识世界和改造世界是相互依赖、相互制约的辩证统一关系。一方面，认识世界有助于改造世界，正确认识世界是有效改造世界的必要前提；另一方面，人们只有在改造世界的实践中才能不断地深化、拓展对世界的正确认识。认识世界和改造世界的统一，决定了理论与实践必须相结合。没有理论指导的实践是盲目的实践，不与实践相结合的理论是空洞的理论，都是不可取的。", "④ 认识世界和改造世界是一个充满矛盾的过程。主观和客观的矛盾是人类认识和实践活动中的基本矛盾，也是人类认识世界和改造世界的根本动力。认识世界和改造世界统一的基础是实践。"], "exp": "可结合习近平新时代中国特色社会主义思想是正确认识世界和有效改造世界的指导思想和行动指南。"},
+  {"id": 7, "no": 7, "title": "真理的客观性", "group": 2, "q": "如何理解真理的客观性？", "variants": ["真理的客观性表现在哪些方面？", "为什么说真理是一元的又是多样的？"], "kw": ["真理=主观与客观相符合、正确反映", "内容客观（不依赖人和人的意识的客观内容）=本质属性", "形式主观（概念、判断、推理）", "决定性条件=正确反映对象本质和规律", "一元性（同一条件真理性认识只有一个）", "内容一元性与形式多样性统一", "尊重真理、按真理办事", "批判“有用即真理”"], "ans": ["真理的定义：真理是标志主观与客观相符合的哲学范畴，是对客观事物及其规律的正确反映。真理是不是客观的，这是真理观中的首要问题。", "内容客观：真理的客观性指真理的内容是对客观事物及其规律的正确反映，真理中包含着不依赖于人和人的意识的客观内容。客观性是真理的本质属性。", "形式主观、形式多样：真理的形式又是主观的，主要通过概念、判断、推理等主观形式表达出来；某一认识成为真理的决定性条件，并不在于它采取何种主观形式，而在于它能正确地反映对象的本质和规律。既不能因为真理的客观性而把真理等同于客观实在，也不能因为真理具有主观形式而把真理误认为主观产物。", "真理的一元性与形式多样性：真理的客观性决定了真理的一元性——在同一条件下对于特定的认识客体的真理性认识只有一个，而不可能有多个；认识是多元的，但真理是一元的。真理是一元的针对客观内容而言；单从主观形式看，真理的表现又是多样的，真理是内容上的一元性与形式上的多样性的统一。", "方法论：真理的客观性表明，要想发现真理、拥有真理、发展真理并在实践中取得成功，只能采取老老实实的科学态度，尊重真理并按真理办事。要批判实用主义“有用即真理”（有用、效用具有主观性和相对性，会导致否认客观真理）。"], "exp": "可举例说明同一真理可以用不同语言、不同理论形式表达，但内容都是对同一事物本质和规律的正确反映。"},
+  {"id": 8, "no": 8, "title": "社会意识与意识形态", "group": 3, "q": "什么是社会意识？社会意识中属于意识形态的部分包括哪些内容？", "variants": ["简述社会意识的含义和结构。", "什么是意识形态？意识形态包括哪些形式？"], "kw": ["社会意识=社会存在的反映、社会生活的精神方面", "主体分：个体意识/群体意识", "层次分：社会心理（低层次、自发、感性）/社会意识形式（高层次、自觉系统、理性）", "意识形态（反映经济政治关系、一定阶级或集团利益和要求的思想体系，构成观念上层建筑）包括政治法律思想、道德、艺术、宗教、哲学", "非意识形态（自然科学、语言学、形式逻辑等）", "政治法律思想居于核心地位", "阶级性"], "ans": ["社会意识是社会存在的反映，是社会生活的精神方面。社会意识具有复杂的结构：", "按主体分：个体意识和群体意识。个体意识是个人的生活经历和社会地位等在自己头脑中的反映，是个体社会实践的产物；群体意识是群体成员共同的意识，是群体实践的产物。", "按层次分：社会心理和社会意识形式。社会心理是低层次的社会意识，是自发的、不系统的、不定型的社会意识，以感性认识为主；社会意识形式是高层次的社会意识，是自觉的、系统的、相对稳定的社会意识，以理性认识为主，包括政治法律思想、道德、艺术、宗教、哲学、科学等。", "意识形态与非意识形态：社会意识形式有意识形态和非意识形态之分。意识形态是指反映一定经济关系、政治关系，以及一定阶级或社会集团利益和要求的思想体系，是社会意识诸形式中构成观念上层建筑的部分，通常包括政治法律思想、道德、艺术、宗教、哲学等；自然科学和语言学、形式逻辑等一部分社会科学属于非意识形态。", "意识形态各部分的主要内容（了解）：政治法律思想（最直接、最集中反映经济基础，在意识形态中居于核心地位、发挥主导作用）；道德（调整人们之间以及个人与社会之间关系的行为规范的总和，具有历史性、继承性）；艺术（通过塑造具体生动的形象反映社会生活）；宗教（支配人们日常生活的外部力量在人们头脑中虚幻的反映，本质是“颠倒的世界观”）；哲学（系统化、理论化的世界观，世界观和方法论的统一）。", "阶级性：在阶级社会中，占统治地位的思想文化，本质上是经济上占统治地位的阶级的意识形态，因而具有鲜明的阶级属性。"], "exp": "可结合社会存在与社会意识的辩证关系（社会存在决定社会意识，社会意识具有相对独立性、对社会存在有能动反作用）简明收尾。"},
+  {"id": 9, "no": 9, "title": "生产力与生产关系的矛盾运动及其规律", "group": 3, "q": "简述生产力与生产关系及其矛盾运动规律。", "variants": ["什么是生产力？什么是生产关系？", "为什么说生产力决定生产关系，生产关系对生产力具有能动的反作用？"], "kw": ["生产力=改造和影响自然以使其适合社会需要的物质力量", "要素：劳动资料（生产工具最重要）、劳动对象、劳动者（最活跃）", "科技是第一生产力", "生产关系=物质生产过程中不以人的意志为转移的经济关系", "生产资料所有制关系是最基本方面", "决定（性质、变化）", "反作用（适合→推动，不适合→阻碍）", "生产关系一定要适合生产力状况的规律"], "ans": ["生产力：人类在生产实践中形成的改造和影响自然以使其适合社会需要的物质力量，具有客观现实性和社会历史性。基本要素包括劳动资料（最重要的是生产工具）、劳动对象和劳动者（生产力中最活跃的因素）；科学技术是生产力中的重要因素，是先进生产力的集中体现和主要标志，是第一生产力。", "生产关系：人们在物质生产过程中形成的不以人的意志为转移的经济关系，包括生产资料所有制关系、生产中人与人的关系和产品分配关系；其中生产资料所有制关系是最基本的、具有决定意义的方面。", "辩证关系：生产力决定生产关系，而生产关系又反作用于生产力。", "第一，生产力决定生产关系：其一，生产力状况决定生产关系的性质（有什么样的生产力，就会产生什么样的生产关系）；其二，生产力的发展决定生产关系的变化（当生产关系不能适应生产力发展的要求时，人们就要变革旧的生产关系，建立新的生产关系）。", "第二，生产关系对生产力具有能动的反作用：当生产关系适合生产力发展的客观要求时，对生产力的发展起推动作用；当生产关系不适合生产力发展的客观要求时，就会阻碍生产力的发展。", "规律：生产力与生产关系的相互作用表现为二者的矛盾运动，其内在的、本质的、必然的联系就是生产关系一定要适合生产力状况的规律；从过程看，表现为生产关系对于生产力总是从基本适合到基本不适合，再到新的基础上的基本适合。这一规律是社会形态发展的普遍规律。"], "exp": "可结合社会主义根本任务是解放和发展社会生产力、全面深化改革等。"},
+  {"id": 10, "no": 10, "title": "经济基础与上层建筑的矛盾运动及其规律", "group": 3, "q": "简述经济基础与上层建筑及其矛盾运动规律。", "variants": ["什么是经济基础？什么是上层建筑？", "为什么说经济基础决定上层建筑，上层建筑对经济基础具有能动的反作用？"], "kw": ["经济基础=一定发展阶段的生产力所决定的生产关系的总和（占支配地位的生产关系决定社会性质）", "上层建筑=意识形态+制度、组织和设施（观念上层建筑=意识形态", "政治上层建筑=政治法律制度及设施和政治组织", "政治上层建筑居于主导，国家政权是核心）", "决定", "反作用（为经济基础服务：适合→进步力量，落后→消极力量）", "矛盾运动", "上层建筑一定要适合经济基础状况的规律"], "ans": ["经济基础：由社会一定发展阶段的生产力所决定的生产关系的总和。理解其内涵要把握两点：其一，一定发展阶段上往往存在多种生产关系，但决定一个社会性质的是其中占支配地位的生产关系；其二，经济基础与经济体制具有内在联系（经济体制是生产关系的具体实现形式）。", "上层建筑：建立在一定经济基础之上的意识形态以及与之相适应的制度、组织和设施。包括观念上层建筑（意识形态，通常包括政治法律思想、道德、艺术、宗教、哲学等）和政治上层建筑（政治法律制度及设施、政治组织，包括国家政治制度、立法司法制度和行政制度，以及国家政权机构、政党、军队、警察、法庭、监狱等）。政治上层建筑居于主导地位，国家政权是政治上层建筑的核心。", "辩证关系：经济基础与上层建筑是辩证统一的。经济基础决定上层建筑，上层建筑反作用于经济基础，二者相互影响、相互作用。", "首先，经济基础决定上层建筑：经济基础是上层建筑赖以产生、存在和发展的物质基础；经济基础的性质决定上层建筑的性质；经济基础的变更必然引起上层建筑的变革，并决定其变革的方向。", "其次，上层建筑对经济基础具有反作用：集中表现在上层建筑为自己的经济基础的形成和巩固服务，确立或维护其在社会中的统治地位。当它为适合生产力发展要求的经济基础服务时，就成为推动社会发展的进步力量；反之，当它为落后的经济基础服务时，就成为阻碍社会发展的消极力量。", "再次，经济基础与上层建筑的相互作用构成二者的矛盾运动；最后，二者之间的内在联系构成了上层建筑一定要适合经济基础状况的规律。"], "exp": "可结合全面深化改革（经济体制改革与上层建筑领域改革相互配合）、国家治理体系和治理能力现代化等。"},
+  {"id": 11, "no": 11, "title": "科学技术在社会发展中的作用", "group": 3, "q": "科学技术在社会发展中有什么作用？如何正确把握科学技术的社会作用？", "variants": ["为什么说科技革命是推动经济和社会发展的强大杠杆？"], "kw": ["科技概念", "科技革命是强大杠杆（三次科技革命）", "每一次科技革命引起生产方式、生活方式、思维方式的深刻变化：首先 生产方式（三要素/劳动形式/经济结构产业结构）、其次 生活方式、最后 思维方式", "正确把握：双重性（巨大推动作用 + 问题：认识不够/缺乏控制手段、社会制度）", "合理社会制度保障、为人类社会健康发展服务、为人类造福"], "ans": ["科学技术概念：科学是指对自然、社会和人类思维的正确认识，是反映客观事实和客观规律的知识体系及其相关的活动；技术有广义（生产技术和非生产技术）和狭义（生产技术，即人类改造自然、进行生产的方法与手段）之分；科学和技术是辩证统一的整体，形成了“科学技术革命”（科技革命）。", "总：科技革命是推动经济和社会发展的强大杠杆。马克思认为科学是“伟大的历史杠杆”，是“最明显的字面意义而言的革命力量”。近代以来三次科技革命极大地推动了社会历史的进步。每一次科技革命，都不同程度地引起了生产方式、生活方式和思维方式的深刻变化和社会的巨大进步。", "首先，对生产方式产生了深刻影响：其一，改变了社会生产力的构成要素；其二，改变了人们的劳动形式；其三，改变了社会经济结构，特别是导致产业结构发生变革（最终必然导致生产关系的变革）。", "其次，对生活方式产生了巨大影响：现代科技革命把人们带入了信息时代，学习日益成为生活的重要内容；现代信息技术为人们提供了处理、存储和传递信息的手段；劳动生产率的提高使人们自由支配的闲暇时间增多，为人的自由而全面的发展创造了更多条件。", "最后，促进了思维方式的变革：新的科学理论和技术手段通过影响思维主体、思维客体和思维工具，引起了思维方式的变革。", "正确把握科学技术的社会作用：科学技术能够通过促进经济和社会发展造福于人类，但其作用既受到一定客观条件（社会制度、利益关系）的影响，也受到一定主观条件（人们的观念和认识水平）的影响。科学技术的发展对社会发展有巨大的推动作用，但运用于社会时所遇到的问题也越来越突出：一种情形是对自然规律和人与自然的关系认识不够，或缺乏对科学技术消极后果强有力的控制手段；还有一种情形与一定的社会制度有关（在资本主义条件下，科学技术常常被资产阶级用作剥削压迫人民的工具，有时“表现为异己的、敌对的和统治的权力”）。正确认识和运用科学技术，首要的就是有合理的社会制度保障科学技术的正确运用，始终坚持使科学技术为人类社会的健康发展服务，让科学技术为人类造福。"], "exp": "可结合“科学技术是第一生产力”、创新驱动发展战略、科技伦理（基因编辑、人工智能、网络安全）等。"},
+  {"id": 12, "no": 12, "title": "文化在社会发展中的作用", "group": 3, "q": "文化在社会发展中有什么作用？", "variants": ["什么是文化？简述文化在社会发展中的作用。"], "kw": ["文化定义：广义（社会实践活动及其产物，物质/精神/制度，物质文明、政治文明、精神文明）/狭义（精神生产活动及其结果、观念形态的文化）", "作用：第一 思想指引", "第二 精神动力", "第三 凝聚力量（核心是价值观、民族血脉/精神家园）", "哲学社会科学、文艺"], "ans": ["什么是文化：文化是推动社会发展的重要力量。文化通常有广义和狭义之分。广义的文化是指人类的社会实践活动及其产物，即人类在物质、精神和制度等方面的创造性活动及其结果，包括人们在实践中创造的物质文明、政治文明和精神文明等；在这个意义上，文化与文明相通。狭义的文化是指人类的精神生产活动及其结果，是与经济、政治相对应的观念形态的文化，是对社会经济、政治的反映。文化是一个国家、一个民族的灵魂，文化兴则国家兴，文化强则民族强。", "文化对社会发展有着巨大的影响：这种影响和作用在其性质上表现为促进或阻碍社会的发展，在其程度上表现为加快或延缓社会的发展；正确把握文化的前进方向、充分发挥文化的积极作用，对于引领社会发展至关重要。", "第一，文化为社会发展提供思想指引。作为一定社会经济、政治的反映，文化必然发挥维护或批判现实社会的功能，并影响社会发展的方向；先进文化为社会发展指明变革方向，促进生产力发展和社会进步；中国特色社会主义文化是中国人民胜利前行的强大精神力量和可靠思想指引。", "第二，文化为社会发展提供精神动力。一个民族的复兴需要强大的物质力量，也需要强大的精神力量；没有先进文化的积极引领和智力支持，没有人民精神世界的极大丰富，没有民族精神力量的不断增强，一个国家、一个民族不可能屹立于世界民族之林。", "第三，文化为社会发展提供凝聚力量。文化的核心是价值观，在社会中占主导地位的价值观能够规范社会道德，凝聚社会共识，增进价值认同，促进民族意识和民族精神的形成；文化是民族的血脉，是人民的精神家园，是增强国家认同和社会认同的强大力量。", "（补充）哲学社会科学是文化的重要组成部分；文艺是铸造灵魂的工程，承担着以文化人、以文育人的职责。"], "exp": "可结合“文化自信”“两个结合”中的“同中华优秀传统文化相结合”、社会主义核心价值观、文化强国建设等。"},
+  {"id": 13, "no": 13, "title": "价值规律的表现形式", "group": 4, "q": "价值规律的表现形式是什么？价值规律有哪些作用？", "variants": ["如何理解价值规律及其作用？", "价值规律的自发调节有哪些消极后果？"], "kw": ["内容：价值量由社会必要劳动时间决定、等价交换", "表现形式：商品的价格围绕商品的价值自发波动（供求影响、上下波动、长期平均价格与价值一致）", "作用：第一 调节生产资料和劳动力分配比例", "第二 刺激社会生产力发展", "第三 调节社会收入分配", "消极后果：资源浪费、阻碍技术进步、收入两极分化"], "ans": ["价值规律的内容：价值规律是商品生产和商品交换的基本规律。其主要内容和客观要求是：商品的价值量由生产商品的社会必要劳动时间决定，商品交换以价值量为基础，按照等价交换的原则进行。", "表现形式：在商品经济中，价值规律的表现形式是，商品的价格围绕商品的价值自发波动。由于供求关系变动的影响，商品价格总是时而高于价值，时而低于价值，不可避免地围绕价值这个中心上下波动。从较长时间来看，价格高于价值的部分和价格低于价值的部分能够相抵，商品的平均价格和价值是相一致的。", "作用一：自发地调节生产资料和劳动力在社会各生产部门之间的分配比例。", "作用二：自发地刺激社会生产力的发展。商品生产者为了获得较多的利益并在竞争中获胜，必然要不断改进技术，提高劳动生产率，从而推动社会生产力的发展。", "作用三：自发地调节社会收入的分配。", "消极后果：其一，导致社会资源浪费；其二，阻碍技术进步；其三，导致收入两极分化。"], "exp": "可结合社会主义市场经济中“充分发挥市场在资源配置中的决定性作用，更好发挥政府作用”，以及防止两极分化、共同富裕。"},
+  {"id": 14, "no": 14, "title": "资本主义经济危机的本质特征", "group": 4, "q": "资本主义经济危机的本质特征是什么？其根本原因和具体表现是什么？", "variants": ["为什么说资本主义经济危机是生产相对过剩的危机？"], "kw": ["本质特征=生产过剩、相对过剩（相对于劳动人民有支付能力的需求显得过剩，不是绝对过剩）", "根本原因=资本主义基本矛盾（生产社会化和生产资料资本主义私人占有）", "具体表现两条（生产无限扩大趋势 vs 有支付能力需求相对缩小", "单个企业有组织性 vs 社会生产无政府状态）", "周期性（基本矛盾运动的阶段性决定）"], "ans": ["资本主义基本矛盾：生产社会化和生产资料资本主义私人占有之间的矛盾，是资本主义的基本矛盾；它是生产力和生产关系之间的矛盾在资本主义社会的具体体现。", "本质特征：资本主义发展到一定阶段，就会发生以生产过剩为基本特征的经济危机。生产过剩是资本主义经济危机的本质特征，但是这种过剩是相对过剩，即相对于劳动人民有支付能力的需求来说社会生产的商品显得过剩，而不是与劳动人民的实际需要相比的绝对过剩。", "根本原因：资本主义经济危机爆发的根本原因是资本主义的基本矛盾。", "具体表现：其一，生产无限扩大的趋势与劳动人民有支付能力的需求相对缩小的矛盾；其二，单个企业内部生产的有组织性和整个社会生产的无政府状态之间的矛盾。", "周期性：资本主义经济危机具有周期性，这是由资本主义基本矛盾运动的阶段性决定的。"], "exp": "可结合资本主义基本矛盾“不可克服”、社会主义制度优势、扩大内需与共同富裕等作对比。"},
+  {"id": 15, "no": 15, "title": "垄断条件下竞争的特点", "group": 5, "q": "垄断条件下竞争有哪些特点？为什么说垄断不能消除竞争？", "variants": ["简述垄断条件下竞争的特点。", "垄断为什么没有消除竞争，反而使竞争更加复杂和激烈？"], "kw": ["不能消除竞争的原因：第一 没有消除产生竞争的经济条件", "第二 垄断必须通过竞争来维持", "第三 社会生产复杂多样，垄断组织不可能包揽一切", "新特点：竞争目的不同（高额垄断利润/巩固扩大垄断地位）、竞争手段不同（经济+非经济手段）、竞争范围不同（扩大到经济领域以外/国际市场）、后果（规模大、时间长、手段残酷、程度激烈、破坏性更大）"], "ans": ["总：垄断是在自由竞争中形成的，是作为自由竞争的对立面产生的。但是，垄断并不能消除竞争，反而使竞争变得更加复杂和激烈。", "原因一：第一，垄断没有消除产生竞争的经济条件。竞争是商品经济的一般规律；垄断产生以后，不但没有改变生产资料的资本主义私有制，而且又促进商品经济继续发展，所以不可能消除竞争。", "原因二：第二，垄断必须通过竞争来维持。垄断组织在取得一定的垄断地位后，由于存在攫取高额垄断利润的内在动力和面临更加强大的竞争对手的外在压力，必须不断增强自己的竞争实力，巩固自己的垄断地位。", "原因三：第三，社会生产是复杂多样的，任何垄断组织都不可能把包罗万象的社会生产全部包揽下来。在垄断组织之外，还存在为数众多的中小企业，这些非垄断的企业之间也存在竞争。总之，在垄断条件下，在垄断组织内部、垄断组织之间以及垄断资本家集团之间，垄断组织同非垄断组织之间以及中小企业之间，都存在广泛而激烈的竞争。", "新特点：垄断条件下的竞争同自由竞争相比，具有一些新特点。在竞争目的上，自由竞争主要是为获得更多的利润或超额利润，不断扩大资本的积累，而垄断条件下的竞争则是为获取高额垄断利润，并不断巩固和扩大自己的垄断地位和统治权力；在竞争手段上，自由竞争主要运用经济手段，而垄断条件下的竞争除了采取各种形式的经济手段外，还采取非经济的手段，使竞争变得更加复杂、激烈；在竞争范围上，自由竞争主要是在经济领域和国内市场上进行，而在垄断时期，国际市场上的竞争越来越激烈，不仅经济领域的竞争多种多样，而且还扩大到经济领域以外。", "结：总之，垄断条件下的竞争，不仅规模大、时间长、手段残酷、程度激烈，而且具有更大的破坏性。"], "exp": "可结合当代国际垄断资本、科技竞争、贸易保护主义等现实材料展开。"}
+];
+const ESSAY_TEMPLATES = [{"name": "材料题（15 分 × 2）", "body": "第一部分原理（5 分）：从 15 个考点中抽，先写原理名称 + 分点要点（背关键词）；第二部分谈看法/理解（10 分）：写满不空，可把材料拆解分类，按 1、2、3 标号组织；实在不会写也要结合材料逐条展开。"}, {"name": "论述题（15 分）", "body": "写满不空；认真写基本 8 分起步，按档次给分（一般 8 分、较好 12 分、优秀 15 分）；先亮观点，再分点论述，最后回扣主题/联系实际。"}, {"name": "辨析题（3 分 × 5）", "body": "判断对错 1 分 + 说明理由 2 分；只打勾不写理由最多 1 分，判断错直接 0 分。格式：判断 + “因为……”分点说理。"}, {"name": "选择题（20+20 分）", "body": "学习通约 140 道题库随机抽，务必刷熟；多选错选漏选均不得分。"}];
+
+
+/* ======================= 大题背诵 · 逻辑 ======================= */
+const ESSAY_KEY = 'marx-essay-progress';
+const ESSAY_LABEL = { new:'未学', low:'不会', mid:'模糊', high:'已掌握' };
+const essayApp = {
+  deck: [], idx: 0, revealed: false, ratings: {}, shuffle: true, round: 0
+};
+let activeTab = 'choice';
+
+function essayById(id){ return ESSAYS.find(e => e.id === id); }
+function loadEssayProg(){ try{ return JSON.parse(localStorage.getItem(ESSAY_KEY) || '{}'); }catch(e){ return {}; } }
+function saveEssayProg(p){ try{ localStorage.setItem(ESSAY_KEY, JSON.stringify(p)); }catch(e){} }
+function essayStatus(id, prog){
+  const r = (prog || loadEssayProg())[id];
+  if(!r) return 'new';
+  if(r.last === 2) return 'high';
+  if(r.last === 1) return 'mid';
+  return 'low';
+}
+function essayDueIds(prog){
+  const now = Date.now();
+  return ESSAYS.filter(e => { const r = prog[e.id]; return !r || r.due <= now; }).map(e => e.id);
+}
+function essayMastered(prog){ return ESSAYS.filter(e => (prog[e.id] || {}).last === 2).length; }
+
+function switchTab(tab){
+  activeTab = tab;
+  $$('.lib-tab').forEach(b => b.classList.toggle('is-active', b.dataset.tab === tab));
+  $('#homeChoice').hidden = tab !== 'choice';
+  $('#homeEssay').hidden = tab !== 'essay';
+  if(tab === 'essay') renderEssayHome();
+  window.scrollTo(0, 0);
+}
+
+function renderEssayHome(){
+  const prog = loadEssayProg();
+  const due = essayDueIds(prog);
+  const mastered = essayMastered(prog);
+  const weak = ESSAYS.filter(e => essayStatus(e.id, prog) !== 'high');
+  $('#essayProgressText').textContent = `已掌握 ${mastered} / ${ESSAYS.length} · 今日待复习 ${due.length} 题`;
+  $('#essayMasteryFill').style.width = (mastered / ESSAYS.length * 100).toFixed(1) + '%';
+  const sb = $('#essayStartBtn');
+  if(due.length){ sb.textContent = `▶ 开始闪卡背诵 · 待复习 ${due.length} 题`; }
+  else { sb.textContent = '✓ 今日复习完成 · 再练一轮'; }
+  const wb = $('#essayWeakBtn');
+  wb.disabled = weak.length === 0;
+  wb.textContent = weak.length ? `只练未掌握 · ${weak.length} 题` : '已全部掌握';
+
+  const wrap = $('#essayCheatList');
+  wrap.innerHTML = ESSAYS.map(e => {
+    const st = essayStatus(e.id, prog);
+    const g = ESSAY_GROUPS.find(x => x.n === e.group);
+    return `<details class="cheat-row" data-id="${e.id}">
+      <summary>
+        <span class="cheat-no">${String(e.no).padStart(2,'0')}</span>
+        <span class="cheat-main">
+          <span class="cheat-title">${e.title}</span>
+          <span class="cheat-kw">🔑 ${e.kw.join('；')}</span>
+        </span>
+        <span class="cheat-state state-${st}">${ESSAY_LABEL[st]}</span>
+      </summary>
+      <div class="cheat-body">
+        <div class="block-h">分组 · ${g.name}</div>
+        <div class="block-h">题目 / 可能问法</div>
+        <p class="essay-variants" style="margin-bottom:0"><b>${e.q}</b><br>${e.variants.join(' ／ ')}</p>
+        <div class="block-h">🔑 必背关键词</div>
+        <div class="kw-chips">${e.kw.map(k => `<span class="kwc">${k}</span>`).join('')}</div>
+        <div class="block-h">参考答案 · 按点写</div>
+        <ol class="ans-list">${e.ans.map(a => `<li>${a}</li>`).join('')}</ol>
+        <div class="block-h">展开 / 结合材料方向</div>
+        <p class="essay-variants" style="margin-bottom:0">${e.exp}</p>
+        <div class="essay-front-actions">
+          <button type="button" class="btn btn-primary" data-essay-one="${e.id}">用闪卡背这一题</button>
+        </div>
+      </div>
+    </details>`;
+  }).join('');
+  $$('[data-essay-one]', wrap).forEach(btn => btn.addEventListener('click', () => {
+    essayApp.round = 0;
+    startEssayDeck([Number(btn.dataset.essayOne)]);
+  }));
+  $('#essayTplTable').innerHTML = ESSAY_TEMPLATES.map(t => `<tr><td>${t.name}</td><td>${t.body}</td></tr>`).join('');
+}
+
+function startEssayDeck(ids){
+  if(!ids || !ids.length) return;
+  essayApp.deck = essayApp.shuffle ? shuffleArray(ids) : ids.slice();
+  essayApp.idx = 0;
+  essayApp.revealed = false;
+  essayApp.ratings = {};
+  show('essay');
+  renderEssayCard(true);
+  $('#essayDeckInfo').textContent = `本轮 ${essayApp.deck.length} 题`;
+}
+
+function renderEssayCard(animate){
+  const e = essayById(essayApp.deck[essayApp.idx]);
+  const g = ESSAY_GROUPS.find(x => x.n === e.group);
+  const prog = loadEssayProg();
+  const st = essayStatus(e.id, prog);
+  const card = $('#ecard');
+  let html = `
+    <div class="q-tags">
+      <span class="sec-tag">大题 ${String(e.no).padStart(2,'0')}</span>
+      <span class="ch-tag">${g.name}</span>
+      <span class="cheat-state state-${st}">${ESSAY_LABEL[st]}</span>
+    </div>
+    <h2 class="qtext">${e.q}</h2>
+    ${e.variants.length ? `<p class="essay-variants"><b>可能问法：</b>${e.variants.join(' ／ ')}</p>` : ''}
+  `;
+  if(!essayApp.revealed){
+    html += `
+      <div class="essay-hint">先在脑子里说出「关键词 + 分点」，再翻面核对</div>
+      <div class="essay-front-actions">
+        <button type="button" class="btn btn-primary" id="essayRevealBtn">显示答案 <kbd>空格</kbd></button>
+      </div>`;
+  } else {
+    html += `
+      <div class="kw-block">
+        <div class="block-h">🔑 必背关键词</div>
+        <div class="kw-chips">${e.kw.map(k => `<span class="kwc">${k}</span>`).join('')}</div>
+      </div>
+      <div class="ans-block">
+        <div class="block-h">参考答案 · 按点写</div>
+        <ol class="ans-list">${e.ans.map(a => `<li>${a}</li>`).join('')}</ol>
+      </div>
+      <div class="expand-block">
+        <div class="block-h">展开 / 结合材料方向</div>
+        <p class="essay-variants" style="margin:0">${e.exp}</p>
+      </div>
+      <div class="rate-bar">
+        <button type="button" class="rate-btn rate-0" data-rate="0">😵 不会 <kbd>1</kbd></button>
+        <button type="button" class="rate-btn rate-1" data-rate="1">😐 模糊 <kbd>2</kbd></button>
+        <button type="button" class="rate-btn rate-2" data-rate="2">😀 会了 <kbd>3</kbd></button>
+      </div>`;
+  }
+  card.className = 'qcard' + (animate ? ' enter' : '');
+  card.innerHTML = html;
+  const rv = $('#essayRevealBtn', card);
+  if(rv) rv.addEventListener('click', revealEssay);
+  $$('.rate-btn', card).forEach(b => b.addEventListener('click', () => rateEssay(Number(b.dataset.rate))));
+
+  $('#essayCounter').innerHTML = `<b>${String(essayApp.idx + 1).padStart(2,'0')}</b> / ${essayApp.deck.length}`;
+  $('#essayProgressFill').style.width = (((essayApp.idx + 1) / essayApp.deck.length) * 100).toFixed(1) + '%';
+  $('#essayBadge').textContent = '大题闪卡';
+  $('#essayPrevBtn').disabled = essayApp.idx === 0;
+  const last = essayApp.idx === essayApp.deck.length - 1;
+  $('#essayNextBtn').textContent = last ? '完成本轮' : '跳过 / 下一题';
+  $('#essayNavHint').textContent = essayApp.revealed
+    ? '点 1 / 2 / 3 自评，自动进入下一题'
+    : '空格 / Enter 显示答案 · ← → 翻题';
+}
+
+function revealEssay(){
+  if(essayApp.revealed) return;
+  essayApp.revealed = true;
+  renderEssayCard(false);
+}
+function nextEssay(){
+  if($('#screen-essay').hidden) return;
+  if(essayApp.idx < essayApp.deck.length - 1){
+    essayApp.idx++; essayApp.revealed = false; renderEssayCard(true);
+  } else {
+    finishEssayRound();
+  }
+}
+function prevEssay(){
+  if($('#screen-essay').hidden) return;
+  if(essayApp.idx > 0){
+    essayApp.idx--; essayApp.revealed = false; renderEssayCard(true);
+  }
+}
+
+function rateEssay(r){
+  if(!essayApp.revealed) return;
+  const id = essayApp.deck[essayApp.idx];
+  const prog = loadEssayProg();
+  const cur = prog[id] || { stage: 0, due: 0, last: -1 };
+  const now = Date.now();
+  if(r === 0){ cur.stage = 0; cur.due = now; }
+  else if(r === 1){ cur.stage = Math.max(1, Math.min(cur.stage || 0, 2)); cur.due = now + 8 * 3600 * 1000; }
+  else {
+    cur.stage = Math.min(5, (cur.stage || 0) + 1);
+    cur.due = now + [1, 2, 4, 7, 15][cur.stage - 1] * 24 * 3600 * 1000;
+  }
+  cur.last = r; cur.at = now;
+  prog[id] = cur;
+  saveEssayProg(prog);
+  essayApp.ratings[id] = r;
+
+  if(essayApp.idx < essayApp.deck.length - 1){
+    essayApp.idx++; essayApp.revealed = false; renderEssayCard(true);
+  } else {
+    finishEssayRound();
+  }
+}
+
+function finishEssayRound(){
+  const prog = loadEssayProg();
+  const ids = essayApp.deck;
+  const rated = ids.filter(id => essayApp.ratings[id] !== undefined);
+  const c = [0, 0, 0];
+  rated.forEach(id => c[essayApp.ratings[id]]++);
+  const weak = ids.filter(id => { const r = essayApp.ratings[id]; return r === 0 || r === 1; });
+  const mastered = essayMastered(prog);
+  let head = '这轮都记住了';
+  if(!rated.length) head = '本轮没有自评记录';
+  else if(weak.length) head = `还有 ${weak.length} 题要多过两遍`;
+  $('#essayDone').innerHTML = `
+    <section class="result-hero">
+      <div class="score-copy">
+        <p class="eyebrow">本轮完成 · 大题闪卡 · ${ids.length} 题</p>
+        <h1>${head}</h1>
+        <p class="lead">自评「会了」的题按 1 / 2 / 4 / 7 / 15 天间隔安排下次复习；「不会」的题下次优先出现。当前总进度：已掌握 <b>${mastered}</b> / ${ESSAYS.length}。</p>
+        <div class="score-chips">
+          <span class="sc ok"><b>${c[2]}</b>会了</span>
+          <span class="sc blank"><b>${c[1]}</b>模糊</span>
+          <span class="sc no"><b>${c[0]}</b>不会</span>
+          <span class="sc"><b>${ids.length - rated.length}</b>跳过</span>
+        </div>
+      </div>
+    </section>
+    <div class="result-actions">
+      ${weak.length ? `<button type="button" class="btn btn-primary" id="essayRetryWeak">只重练 不会+模糊 · ${weak.length} 题</button>` : ''}
+      <button type="button" class="btn btn-ghost" id="essayAgain">再练一轮 · ${ids.length} 题</button>
+      <button type="button" class="btn btn-ghost" id="essayHomeBtn">返回大题首页</button>
+    </div>
+    <p class="result-note">进度保存在本机浏览器（localStorage），刷新不丢</p>
+  `;
+  const rw = $('#essayRetryWeak');
+  if(rw) rw.addEventListener('click', () => { essayApp.round = 1; startEssayDeck(weak); });
+  $('#essayAgain').addEventListener('click', () => { essayApp.round = 0; startEssayDeck(ids); });
+  $('#essayHomeBtn').addEventListener('click', goEssayHome);
+  show('essay-done');
+}
+
+function goEssayHome(){
+  show('start');
+  switchTab('essay');
+}
+
+function essayKeys(e){
+  if($('#screen-essay').hidden) return;
+  const k = e.key;
+  const onButton = document.activeElement && document.activeElement.tagName === 'BUTTON';
+  if(k === ' ' && !onButton){ e.preventDefault(); if(!essayApp.revealed) revealEssay(); return; }
+  if(k === 'Enter' && !onButton){ e.preventDefault(); if(!essayApp.revealed) revealEssay(); else nextEssay(); return; }
+  if(/^[1-3]$/.test(k)){ e.preventDefault(); if(essayApp.revealed) rateEssay(Number(k) - 1); return; }
+  if(k === 'ArrowRight'){ e.preventDefault(); nextEssay(); return; }
+  if(k === 'ArrowLeft'){ e.preventDefault(); prevEssay(); return; }
+}
+
+function initEssay(){
+  $('#topMeta').textContent = `选择题 ${QUESTIONS.length} 题 · 大题背诵 ${ESSAYS.length} 题`;
+  $('#libTabs').addEventListener('click', e => {
+    const btn = e.target.closest('.lib-tab');
+    if(!btn) return;
+    switchTab(btn.dataset.tab);
+  });
+  $('#essayStartBtn').addEventListener('click', () => {
+    const prog = loadEssayProg();
+    const due = essayDueIds(prog);
+    essayApp.round = 0;
+    startEssayDeck(due.length ? due : ESSAYS.map(e => e.id));
+  });
+  $('#essayAllBtn').addEventListener('click', () => {
+    essayApp.round = 0;
+    startEssayDeck(ESSAYS.map(e => e.id));
+  });
+  $('#essayWeakBtn').addEventListener('click', () => {
+    const prog = loadEssayProg();
+    const weak = ESSAYS.filter(e => essayStatus(e.id, prog) !== 'high').map(e => e.id);
+    if(!weak.length) return;
+    essayApp.round = 0;
+    startEssayDeck(weak);
+  });
+  $('#essayShuffleToggle').addEventListener('change', e => {
+    essayApp.shuffle = e.target.checked;
+  });
+  $('#essayClearProg').addEventListener('click', () => {
+    if(confirm('确定清空 15 道大题的背诵进度吗？')) { saveEssayProg({}); renderEssayHome(); }
+  });
+  $('#essayQuitBtn').addEventListener('click', () => {
+    if(confirm('退出后本轮自评记录仍会保留，确定退出到大题首页吗？')) goEssayHome();
+  });
+  $('#essayPrevBtn').addEventListener('click', prevEssay);
+  $('#essayNextBtn').addEventListener('click', nextEssay);
+  document.addEventListener('keydown', essayKeys);
+  renderEssayHome();
+}
+
 /* ======================= 启动 ======================= */
 function init(){
   $('#statQ').textContent = QUESTIONS.length;
@@ -1049,6 +1502,7 @@ function init(){
   updateStartBtn();
   renderBest();
   $('#shuffleToggle').checked = app.shuffle;
+  initEssay();
 }
 init();
 </script>
